@@ -1,6 +1,6 @@
 # iBATIS SqlMap 사용 시 주의점
 
-> 분류: Java·Spring · 최근 갱신: 2026-10-30
+> 분류: Java·Spring · 최근 갱신: 2026-11-27
 
 ## 한 줄 요약
 iBATIS 2(SqlMap)에서 `resultClass`가 없는 `<select>`는 항상 null을 돌려주고, Map 파라미터의 키는 대소문자를 구분하며, CDATA 안의 주석은 SQL에 그대로 들어간다.
@@ -29,6 +29,11 @@ iBATIS 2(SqlMap)에서 `resultClass`가 없는 `<select>`는 항상 null을 돌�
 
 ### IN 절에 긴 목록 넘기기
 - `#list[]#` 로 IN 절을 만들 때 Oracle은 한 IN 절에 1000개까지만 허용한다(`ORA-01795`). 목록을 500개 정도로 잘라 여러 번 실행한다.
+
+### 동적 분기마다 결과 열이 다르면 순서에 따라 실패한다(remapResults)
+- `resultClass`를 쓰는 `<select>`는 처음 실행한 결과의 열 구성을 기억해 두고 다음 실행에서도 그 매핑을 쓴다(자동 매핑 캐시). `<isEqual>` 등으로 갈래가 나뉘고 갈래마다 SELECT 열이 다르면, 어느 갈래가 먼저 실행됐느냐에 따라 나중 갈래가 "없는 열" 오류로 실패한다.
+- 서버를 띄운 뒤 첫 요청 순서에 따라 재현되거나 안 되므로 "가끔 안 된다"로 보이고, 화면이 오류를 console에만 찍으면 버튼이 반응하지 않는 것처럼 보인다.
+- 해결은 둘 중 하나: 모든 갈래가 같은 열(이름·개수)을 돌려주게 맞추기(빈 값은 `1 AS thread_no`, `NULL AS parent_id`처럼 채움), 또는 `remapResults="true"`로 매번 열을 다시 읽게 하기(조금 느려짐). 갈래가 언어·상태·DB별로 곱해지면 한 갈래만 고쳐 다른 순서로 같은 오류가 남기 쉬우니 갈래 전부를 대조한다.
 
 ## 핵심 코드
 ### 1) 단일 값 조회의 `resultClass`, 파라미터 유무에 따른 기본값
@@ -98,6 +103,22 @@ for (int i = 0; i < ids.size(); i += 500) {
     map.put("idList", ids.subList(i, Math.min(i + 500, ids.size())));
     dao.update("markSent", map);
 }
+```
+
+### 6) 갈래마다 결과 열 맞추기(또는 remapResults)
+```xml
+<!-- 방법 A: remapResults로 매번 열 구성을 다시 읽음 -->
+<select id="getComments" parameterClass="Map" resultClass="CommentVO" remapResults="true">
+    <isEqual property="state" compareValue="DONE">
+        SELECT comment_text, writer_name, 1 AS thread_no, item_id AS parent_id
+          FROM done_comments WHERE item_id = #itemId#
+    </isEqual>
+    <isNotEqual property="state" compareValue="DONE">
+        SELECT comment_text, writer_name, thread_no, item_id AS parent_id
+          FROM live_comments WHERE item_id = #itemId#
+    </isNotEqual>
+</select>
+<!-- 방법 B: remapResults 없이 쓰려면 모든 갈래(언어별 CASE 갈래 포함)가 같은 열 이름·개수를 돌려주게 맞춘다 -->
 ```
 
 ## 주의할 점
