@@ -1,6 +1,6 @@
 # DB별 SQL에서 조용히 틀리는 조건식 패턴
 
-> 분류: DB·SQL · 최근 갱신: 2026-10-27
+> 분류: DB·SQL · 최근 갱신: 2026-11-30
 
 ## 한 줄 요약
 문법 오류 없이 실행되지만 결과가 0건이거나 엉뚱한 값이 나오는 SQL 패턴들 — 연산자 우선순위, `IN` 안의 `OR`, `BETWEEN` 인자 순서, 날짜에 숫자 빼기, 시각이 붙은 날짜 비교, DB마다 다른 함수, `ORDER BY` 없는 순서 의존.
@@ -31,6 +31,23 @@
 ### DB마다 없는 함수
 - `now()`, `curdate()`, `IFNULL`, `DATE_FORMAT`은 MySQL 함수다. Oracle·Tibero에서는 `SYSDATE`, `TRUNC(SYSDATE)`, `NVL`, `TO_CHAR`를 쓴다. Oracle에서 `curdate()`를 호출하면 `ORA-00904: invalid identifier`가 난다.
 - 호출하는 곳이 없는 쿼리 정의는 이런 오류가 숨어 있어도 드러나지 않는다. 정리할 때 호출처를 먼저 검색하고 지운다.
+
+### Oracle: 빈 문자열이 NULL이다
+- Oracle은 `''`(빈 문자열)을 NULL로 저장·취급한다. 그래서 `WHERE col = ''`은 **항상 거짓**(NULL은 `=`로 안 맞음)이고, MySQL에서 되던 "빈 값인 행 찾기"가 Oracle에서는 0건이 된다. MySQL은 `''`와 NULL이 별개라 같은 SQL이 DB마다 다르게 동작한다.
+- 빈 값을 찾으려면 `WHERE col IS NULL`(Oracle), 양쪽을 다 잡으려면 `WHERE col IS NULL OR col = ''`로 쓴다. MySQL·Oracle 매퍼를 따로 둘 때 Oracle 쪽만 `IS NULL`로 바꾸는 식이 된다.
+- NOT NULL 컬럼에 `''`로 INSERT·UPDATE하면 Oracle은 `''`=NULL이라 `ORA-01407: cannot update to NULL`로 실패한다. "값을 비운다"는 뜻이면 공백 한 칸 `' '`를 넣는다(등록·수정 쿼리를 같은 방식으로 맞춘다).
+
+### Oracle: 문자 집합(VARCHAR2·NVARCHAR2) 혼합
+- `UNION`/`CASE`/재귀 CTE에서 한 열에 `VARCHAR2`와 `NVARCHAR2` 값이 섞이면 `ORA-12704: character set mismatch`로 실행이 막힌다. 상수 하나(`''`, `'0'`)와 `NVARCHAR2` 컬럼을 `UNION`하거나 `CASE`로 합칠 때 흔하다.
+- 한쪽을 `CAST(x AS NVARCHAR2(n))`로 맞추거나, 양쪽을 `NVL(a, b)`처럼 같은 타입으로 감싼다. MySQL·Tibero는 자동 변환해 조용히 넘어가는 경우가 있어 Oracle에서만 터진다.
+
+### Oracle: 따옴표 없는 별칭은 대문자로 반환된다
+- Oracle은 `SELECT x AS itemId`의 결과 컬럼 이름을 **대문자 `ITEMID`**로 돌려준다. 결과를 `itemId`(카멜케이스) 키로 꺼내 쓰는 코드(ResultMap, `Map.get("itemId")`)는 Oracle에서 null이 되어, 오류 없이 "데이터가 비어 있음"으로 나타난다(예: 접근 가능한 목록이 0건).
+- 별칭을 `SELECT x AS "itemId"`처럼 **큰따옴표로 감싸면** 대소문자가 그대로 유지된다. MySQL은 따옴표 없이도 별칭 대소문자를 유지하므로 같은 쿼리가 DB마다 다르게 동작한다.
+
+### Oracle: TO_DATE 형식이 입력 길이와 안 맞음
+- `TO_DATE('2026-11-30 09:30:15', 'YYYY-MM-DD hh24:mi')`처럼 **값에는 초가 있는데 형식 문자열에는 없으면** `ORA-01830: date format picture ends before converting entire input`으로 저장이 실패한다. 반대로 형식이 값보다 길면(초 생략) Oracle은 통과시킨다.
+- 넘어오는 값의 자릿수에 형식을 맞춘다(초까지 오면 `hh24:mi:ss`). MySQL `STR_TO_DATE`는 더 느슨해 같은 값이 통과하기도 한다.
 
 ### `ORDER BY` 없는 결과 순서에 의존하는 코드
 - 화면 목록을 "조회된 순서대로" 읽어 `"YNY"` 같은 문자열을 만들고, 서버는 다른 쿼리(`ORDER BY sn`)의 i번째 행에 i번째 글자를 넣는 식의 코드는 두 순서가 같다는 보장이 없다.
@@ -98,7 +115,27 @@ for (int i = 0; i < rows.size(); i++) {
 }
 ```
 
-### 5) DB별 매퍼 파일에 같은 쿼리가 모두 있는지 비교
+### 5) Oracle 타입·NULL·별칭 패턴 바로 쓰기
+```sql
+-- 빈 값 찾기: Oracle은 '' = NULL
+WHERE user_id IS NULL                 -- Oracle (MySQL은 = '' 또는 IS NULL)
+
+-- NOT NULL 컬럼을 "비울" 때: '' 대신 공백 한 칸
+UPDATE t SET memo = ' ' WHERE id = #id#     -- '' 는 ORA-01407
+
+-- 문자 집합 혼합 피하기 (UNION/CASE/재귀)
+SELECT CAST(nickname AS NVARCHAR2(200)) AS nickname FROM t1
+UNION ALL
+SELECT nickname FROM t2                         -- 양쪽을 NVARCHAR2로 맞춤 (ORA-12704 방지)
+
+-- 별칭 대소문자 유지
+SELECT item_id AS "itemId" FROM t          -- 따옴표 없으면 ITEMID로 반환됨
+
+-- TO_DATE 형식을 값 길이에 맞춤
+TO_DATE(#startAt#, 'YYYY-MM-DD hh24:mi:ss')  -- 초가 오면 ss까지 (없으면 ORA-01830)
+```
+
+### 6) DB별 매퍼 파일에 같은 쿼리가 모두 있는지 비교
 ```bash
 diff <(grep -o 'id="[^"]*"' orders-oracle.xml | sort) \
      <(grep -o 'id="[^"]*"' orders-mysql.xml  | sort)

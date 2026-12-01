@@ -1,6 +1,6 @@
 # JVM 힙 상한(-Xms·-Xmx)과 개발 PC 메모리 부족
 
-> 분류: Java·Spring · 최근 갱신: 2026-11-05
+> 분류: Java·Spring · 최근 갱신: 2026-11-30
 
 ## 한 줄 요약
 IDE와 로컬 WAS를 함께 띄우는 개발 PC가 뜨거워지고 버벅이면, 힙 상한 없이 뜬 JVM들이 RAM을 나눠 먹다 GC를 계속 도는 경우가 많다. 각 JVM에 `-Xmx`를 정해 합계가 RAM 안에 들어오게 한다.
@@ -37,6 +37,14 @@ mvn clean package -DforkCount=2            # 테스트는 돌리되 동시 JVM 2
 ### 합계로 계산하기
 - 최악의 경우 = IDE 상한 + WAS 상한 × 대수 + DB 서버 + 브라우저·메신저. 이것이 RAM보다 크면 오래 켜 둘 때 페이징과 GC가 겹친다.
 - 16GB 기준 예: IDE 4GB, 주 WAS 2GB, 보조 WAS 1GB 정도면 대부분의 로컬 개발에 충분하다. 안 쓰는 WAS는 꺼 둔다.
+
+### 운영 서버·컨테이너: 실제 힙 사용량으로 -Xmx 정하기
+- 여러 JVM(여러 톰캣·앱 서버)이 한 호스트/VM에 올라가 메모리·swap이 꽉 찬 경우, `-Xmx`를 줄이기 전에 **각 JVM이 실제로 쓰는 힙**을 보고 정한다. 당장 쓰는 양이 적어도 상한이 과도하면 OS가 메모리를 못 거둬 들여 전체가 눌린다.
+- 방법: `jcmd <pid> GC.run`으로 Full GC를 한 번 일으킨 뒤, `jstat -gc <pid>`의 **Old 사용량(`OU`, KB)**을 본다. Full GC 직후의 Old는 "살아 있는 객체"에 가깝다.
+- Java 8 기본 GC에서 Old 영역은 대략 힙의 2/3다. 그래서 `-Xmx`를 512MB로 잡으면 Old 영역은 약 341MB. **Full GC 후 Old가 그 값을 넘으면 그 상한으로는 못 버틴다**(기동 직후 Full GC가 잦아져 느려지거나 `OutOfMemoryError`). 대략: Old가 상한 Old의 2/3 이하면 여유, 2/3~넘기면 주의, 넘으면 불가.
+- Full GC는 짧게(수백 ms~수 초) 멈추므로 사용자가 적은 때 한다. RSS(실제 메모리)는 Full GC로 거의 안 줄고, 값을 바꾸고 **재기동해야** 실제로 줄어든다.
+- `-Xms`가 `-Xmx`와 같게 박혀 있으면(`-Xms1536m -Xmx1536m`) `-Xmx`만 낮추면 `-Xms`가 더 커서 기동이 안 된다. `-Xms`도 함께 낮춘다.
+- 설정 파일에 `-Xmx`가 여러 번 나오면 마지막 값이 적용된다. `setenv`/`run.sh`/`catalina.sh`/`wrapper.conf` 중 실제로 적용되는 곳을 확인한다(자동 기동이 다른 스크립트를 쓰면 다른 값이 적용될 수 있다).
 
 ### 함께 알아 둘 것
 - **Windows 빠른 시작**이 켜져 있으면 "시스템 종료"는 최대 절전처럼 동작해 커널·드라이버가 초기화되지 않는다. 커널 가동 시간이 며칠씩 이어진다. 완전히 초기화하려면 "다시 시작"을 쓴다.
@@ -77,6 +85,15 @@ Get-CimInstance Win32_Process -Filter "Name='java.exe'" |
 ```bash
 # JDK가 있으면 실제 적용된 힙 상한
 jcmd <pid> VM.flags | findstr MaxHeapSize
+```
+
+### 5) 운영 서버: Full GC 후 Old 사용량으로 -Xmx 판단 (컨테이너 안에서)
+```bash
+jps -l                       # 컨테이너 안에서 pid 다시 찾기
+jcmd <pid> GC.run            # Full GC 유도(짧게 멈춤) — 사용자 적을 때
+jstat -gc <pid>              # OU(Old 사용량, KB)를 본다. OU/1024 가 MB
+# -Xmx 512m이면 Old 영역 약 341MB. OU가 그보다 크면 512m 불가 → 1024m 등으로
+jstat -gcutil <pid> 5000     # FGC가 계속 늘면 힙 부족(5초 간격)
 ```
 
 ## 주의할 점

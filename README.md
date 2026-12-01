@@ -29,7 +29,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [JWT 구조와 서명 검증 조건](인증·보안/JWT 구조와 서명 검증 조건.md) — 암호화가 아닌 서명, 디코딩 방법, iss·exp·aud·JWKS 검증과 401 점검 순서
 - [LDAP bind로 AD 비밀번호 확인하기](인증·보안/LDAP bind로 AD 비밀번호 확인하기.md) — simple bind 판정, 비밀번호 동기화 패턴, 빈 비밀번호·인증서 검증·장애 처리 주의
 - [비밀번호로 토큰을 발급하는 API를 추가할 때 점검할 것](인증·보안/비밀번호로 토큰을 발급하는 API를 추가할 때 점검할 것.md) — 세션 기반 토큰 수명, 옮길 보안 검사, 실패 로그, 평문 전송과 쿼리스트링 금지
-- [클라이언트가 만들 수 있는 값으로 권한을 판정할 때의 구멍](인증·보안/클라이언트가 만들 수 있는 값으로 권한을 판정할 때의 구멍.md) — 난독화 토큰 접두어 위조, X-Forwarded-For 조작과 구분자 주입, 서버 저장 속성·서명·접속 IP 비교, 예외 계정 허용 시 점검
+- [클라이언트가 만들 수 있는 값으로 권한을 판정할 때의 구멍](인증·보안/클라이언트가 만들 수 있는 값으로 권한을 판정할 때의 구멍.md) — 난독화 토큰 접두어 위조, X-Forwarded-For 조작과 구분자 주입, 서버 저장 속성·서명·접속 IP 비교, 예외 계정 허용 시 점검, 식별자만으로 로그인시키는 연동 입구와 접속 기록 적재, 브라우저가 강제하는 Sec-Fetch-Site·Sec-Fetch-User로 주소창 직접 호출과 iframe 임베드 구분
 - [화면 제한과 서버 측 접근 확인(IDOR)](인증·보안/화면 제한과 서버 측 접근 확인(IDOR).md) — 화면 숨김은 보안이 아님, ID로 데이터를 꺼내는 API만 확인 필요, 저장 전 대상의 소유 판정, 클라이언트가 보낸 값 신뢰 금지, 권한은 ID로·파일은 경로로 고르는 다운로드와 ID+순번 방식, 흩어진 판정의 구멍(1단계만 판정·통과 플래그·못 찾으면 통과·경로별 조합·관리자 API)과 판정 통일·전수조사 요령
 - [URL의 ID 파라미터 숨기기와 서명 링크 토큰](인증·보안/URL의 ID 파라미터 숨기기와 서명 링크 토큰.md) — 사용자 본인에게는 숨길 수 없는 이유, 목표별 방법(POST·replaceState·토큰), DB 저장 토큰과 HMAC 서명 토큰 비교, ID까지 숨기는 AES-GCM 토큰(IV·AAD 용도·키ID·JDK AES-256 정책), 새로고침·메일 링크·후속 요청 한계
 - [인증 실패 응답 문구와 거부 사유 로그](인증·보안/인증 실패 응답 문구와 거부 사유 로그.md) — 판정 기준·설정 상태를 흘리는 문구, code 유지·message만 일반화, request 속성으로 사유 전달, 값 없는 사유 로그와 로그 위조 방지
@@ -50,7 +50,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [의존성 제거 후 다른 라이브러리 클래스 import로 깨지는 컴파일](Java·Spring/의존성 제거 후 다른 라이브러리 클래스 import로 깨지는 컴파일.md) — Tomcat Base64 import, Commons Codec·java.util.Base64로 교체
 - [iBATIS SqlMap 사용 시 주의점](Java·Spring/iBATIS SqlMap 사용 시 주의점.md) — resultClass 없는 select는 null, Map 키 대소문자와 DB별 매퍼 한쪽 누락·기계적 대조, 들어올 수 없는 값과 비교해 죽은 isEqual 블록, CDATA 안 주석, isNotEmpty 기본값, IN 절 1000개 분할, 동적 갈래마다 결과 열이 달라 실행 순서에 따라 실패(remapResults·열 맞추기)
 - [목록 행마다 서비스를 부르는 N+1과 쪽 단위 일괄 조회](Java·Spring/목록 행마다 서비스를 부르는 N+1과 쪽 단위 일괄 조회.md) — 행 수에 비례하는 시간으로 알아보기, 트랜잭션 AOP·커넥션 검증 왕복, ID 모아 IN 조회 후 Map, 판정 조건·기본값 유지, 칸마다 같은 설정값 읽기, 트리 노드별 확인 요청을 일괄 요청으로, 일괄 조회가 기대는 인덱스와 패치 누락
-- [JVM 힙 상한(-Xms·-Xmx)과 개발 PC 메모리 부족](Java·Spring/JVM 힙 상한(-Xms·-Xmx)과 개발 PC 메모리 부족.md) — 기본 힙 RAM 1/4, GC 폭주 증상, IDE와 WAS 옵션 구분·적용 확인, 합계 계산, 빠른 시작과 커널 가동 시간, Electron 다중 프로세스, Maven surefire forkCount=1C로 테스트 JVM 메모리 부족
+- [JVM 힙 상한(-Xms·-Xmx)과 개발 PC 메모리 부족](Java·Spring/JVM 힙 상한(-Xms·-Xmx)과 개발 PC 메모리 부족.md) — 기본 힙 RAM 1/4, GC 폭주 증상, IDE와 WAS 옵션 구분·적용 확인, 합계 계산, 빠른 시작과 커널 가동 시간, Electron 다중 프로세스, Maven surefire forkCount=1C로 테스트 JVM 메모리 부족, 운영 서버에서 Full GC 후 Old 사용량으로 -Xmx 정하기(jcmd GC.run·jstat)와 -Xms 함께 낮추기
 - [요청 중 만든 임시 파일 정리](Java·Spring/요청 중 만든 임시 파일 정리.md) — finally에서 삭제, 확장자가 아닌 플래그로 판단, 스케줄러 정리 대상 확인, 동시 요청 파일명
 - [파일 API를 S3 오브젝트 스토리지로 감쌀 때 달라지는 동작](Java·Spring/파일 API를 S3 오브젝트 스토리지로 감쌀 때 달라지는 동작.md) — 폴더 없는 키 구조, exists·listFiles prefix·renameTo 비원자성, new File·경로 전달 연동이 깨지는 이유, 범위 GET 스트리밍, 범위 GET 없을 때 skip 후 구간 복사, 리뷰용 grep
 - [서블릿 필터 URL 패턴과 한글 파일명 깨짐](Java·Spring/서블릿 필터 URL 패턴과 한글 파일명 깨짐.md) — *.do에만 걸린 인코딩 필터, 확장자 없는 주소의 multipart 깨짐, {id:.+} 경로 변수가 확장자를 먹는 문제
@@ -73,7 +73,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [SELECT FOR UPDATE로 다중 서버 중복 갱신 막기](DB·SQL/SELECT FOR UPDATE로 다중 서버 중복 갱신 막기.md) — 행 잠금 후 재판정, JVM 잠금과 함께 쓰는 이유, 대표 행 하나를 잠가 범위 재계산을 하나씩 돌리기, REPEATABLE READ에서 잠근 뒤 읽는 이유, 긴 잠금의 대가와 조건부 UPDATE 대안, 멈췄을 때 열린 트랜잭션 조회
 - [시각 컬럼 타입 선택(epoch millis와 날짜 타입)](DB·SQL/시각 컬럼 타입 선택(epoch millis와 날짜 타입).md) — 타임존 위험, UTC 기록 컬럼, MySQL·Oracle 컬럼 타입 변경 차이
 - [PostgreSQL 개요와 MySQL·Oracle 문법 차이](DB·SQL/PostgreSQL 개요와 MySQL·Oracle 문법 차이.md) — 특징, 문법 비교표, 식별자 소문자화와 엄격한 형변환
-- [DB별 SQL에서 조용히 틀리는 조건식 패턴](DB·SQL/DB별 SQL에서 조용히 틀리는 조건식 패턴.md) — Oracle || 와 - 우선순위, MySQL IN 안의 OR, BETWEEN 인자 순서, 날짜에 숫자 빼기, 시각 붙은 날짜 = 비교, ORDER BY 없는 순서 의존
+- [DB별 SQL에서 조용히 틀리는 조건식 패턴](DB·SQL/DB별 SQL에서 조용히 틀리는 조건식 패턴.md) — Oracle || 와 - 우선순위, MySQL IN 안의 OR, BETWEEN 인자 순서, 날짜에 숫자 빼기, 시각 붙은 날짜 = 비교, ORDER BY 없는 순서 의존, Oracle 빈 문자열=NULL(= '' 항상 거짓·NOT NULL에 ORA-01407)·문자 집합 혼합 ORA-12704·따옴표 없는 별칭 대문자 반환·TO_DATE 형식 길이 ORA-01830
 - [MySQL 조인 컬럼 문자셋 불일치로 인덱스를 못 쓰는 문제](DB·SQL/MySQL 조인 컬럼 문자셋 불일치로 인덱스를 못 쓰는 문제.md) — utf8mb4·utf8 조인의 EXPLAIN 증상, 상수 조건이 상대 테이블로 안 넘어가는 경우와 EXISTS·조건 명시 우회, 앱 연결 콜레이션으로 재기, CONVERT 변형으로 미리 재기, 콜레이션까지 맞춘 ALTER 생성, 데이터 있을 때 잠금·인덱스 길이·사전 점검, 변환 후 통계와 ANALYZE
 - [Oracle DB 링크와 원격 객체 존재 확인](DB·SQL/Oracle DB 링크와 원격 객체 존재 확인.md) — 링크 존재·접속·원격 객체·읽기 권한 단계별 확인, 단계별 ORA 오류 의미, 시노님, 링크 세션 닫기
 - [페이징 목록 쿼리가 느린 원인과 개선 측정](DB·SQL/페이징 목록 쿼리가 느린 원인과 개선 측정.md) — 쓰지 않는 1:N 조인과 DISTINCT, 카운트 중복, 계산값 정렬, 인덱스를 고르지 않는 경우, STRAIGHT_JOIN 실험, 2단계 페이징 위험, TEXT 둘째 정렬 열을 첫째 열 경계로 좁히기, 뒤쪽 쪽 역순 읽기와 동률 보조키, 넓은 GROUP BY를 상관 서브쿼리로, 건수 = 전체 − 제외, SHOW EXPLAIN, 결과 해시로 전후 비교
@@ -135,6 +135,8 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [Claude 데스크톱 앱 메모리 사용량과 세션 보관](Claude Code/Claude 데스크톱 앱 메모리 사용량과 세션 보관.md) — 세션 프로세스·렌더러·터미널 탭별 크기, 보관이 하는 일(탭 속 서버도 종료), 오래된 세션은 메모리 무관, 줄이는 순서
 - [팀 지침 배포본 설치 때 기존 설정과의 충돌 처리](Claude Code/팀 지침 배포본 설치 때 기존 설정과의 충돌 처리.md) — 배포본에서 뺄 개인 환경 내용, 파일 종류별 덮어쓰기·합치기·보존, deny→ask→allow 우선, 설치/업데이트 판정·후보 많을 때·추적 중 파일 git rm --cached 주의, 빈·기존 파일 시험 저장소로 시험
 - [Claude in Chrome 확장 설치와 쓰는 법](Claude Code/Claude in Chrome 확장 설치와 쓰는 법.md) — 설치·로그인은 사용자가 직접, 세션 연결 확인과 전용 탭 그룹, 채팅에서 시키기와 옆 패널의 차이, 사용자 로그인 상태 재사용, 하지 않는 것
+- [Claude Code 코드 모드(Code Mode) 켜기와 제약](Claude Code/Claude Code 코드 모드(Code Mode) 켜기와 제약.md) — 도구 호출을 JS로 묶는 실험 기능, CLI 전용(앱·IDE 불가), 환경변수·settings.json env, isn't available 원인(로그인 만료), auto 모드가 코드를 실행 전 1회만 검사, 함께 꺼지는 기능, 세션 이동 제약
+- [Claude Code 사고 예산 키워드(ultrathink·think)](Claude Code/Claude Code 사고 예산 키워드(ultrathink·think).md) — 메시지에 넣는 키워드(슬래시 아님), think~ultrathink 단계, 그 메시지 한 번만 적용, effort 설정·멀티 에이전트와 차이, 쓸 때와 안 쓸 때
 
 ## 기타
 - [JavaScript var 스코프와 중첩 루프 버그](기타/JavaScript var 스코프와 중첩 루프 버그.md) — 함수 스코프로 루프 변수가 공유되는 원인과 증상, 수정 방법
@@ -152,6 +154,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [ps STAT 값(Ss+)과 남아 있는 tail -F 프로세스](기타/ps STAT 값(Ss+)과 남아 있는 tail -F 프로세스.md) — STAT 문자 의미, SSH로 띄운 tail이 세션 리더가 되는 이유, grep에 걸리는 로그 경로
 - [리눅스 호스트 메모리 부족 진단과 Oracle XE 장기 가동 메모리 누적](기타/리눅스 호스트 메모리 부족 진단과 Oracle XE 장기 가동 메모리 누적.md) — available·swap·Committed_AS로 서버 전체 판정, docker stats LIMIT 읽기, RSS 대신 PSS+swap, ora_cjq0 잡 코디네이터 비대와 ORA-04036, alert log, DB 재기동 후 WAS 재시작(testOnBorrow 없는 풀)
 - [docker exec 창을 닫아도 컨테이너 안 프로세스가 남는 이유](기타/docker exec 창을 닫아도 컨테이너 안 프로세스가 남는 이유.md) — -t 가상 터미널과 containerd-shim, 신호가 전달되지 않는 구조, -i와 EOF 감시로 tail 정리, ServerAliveInterval
+- [여러 컨테이너가 올라간 리눅스 VM 재부팅 절차](기타/여러 컨테이너가 올라간 리눅스 VM 재부팅 절차.md) — 상태 기록·autoremove·restart 정책·docker enabled, DB 먼저 정상 종료, 재부팅 뒤 컨테이너 IP 재배정과 /etc/hosts 초기화, Oracle 프로세스는 comm으로 찾기(args는 xe_pmon), systemd 컨테이너 강제 종료, 오래된 VM 부팅 지연과 Hyper-V 콘솔 확인
 - [브라우저 마이크 녹음 기능을 붙일 때 확인할 것](기타/브라우저 마이크 녹음 기능을 붙일 때 확인할 것.md) — https 보안 컨텍스트, 앱 웹뷰 권한, 화면 이탈 시 마이크 해제, 다단 WebSocket 중계와 단기 티켓, 프록시 Upgrade·고정 세션
 - [HTML select 펼친 목록에 CSS가 안 먹는 이유](기타/HTML select 펼친 목록에 CSS가 안 먹는 이유.md) — 네이티브 옵션 목록, jQuery Mobile 자체 목록, 둥근 팝업에서 글자 잘림
 - [시간대 오프셋 형식 불일치로 생기는 기간 판정 오류](기타/시간대 오프셋 형식 불일치로 생기는 기간 판정 오류.md) — 형식이 다르면 조용히 UTC 반환, 시차만큼 기간 밖 판정, 정규화와 대조 테스트, 같은 함수의 다른 호출 경로 점검, 404·403으로 나타나는 경우
