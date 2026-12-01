@@ -17,7 +17,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [git 한글 경로 깨짐과 스테이징 후 삭제된 파일](Git/git 한글 경로 깨짐과 스테이징 후 삭제된 파일.md) — core.quotepath, 터미널 인코딩, 인덱스에서 되살리기와 rm --cached, restore --staged
 - [Windows PC에 Gitea로 git 서버 띄우기](Git/Windows PC에 Gitea로 git 서버 띄우기.md) — 공유 방식 비교, 위험한 기본값 막기, ROOT_URL과 이름 해석, 방화벽 허용 규칙을 먼저 넣는 이유(취소=차단 규칙), 팀·협업자 권한, safe.bareRepository 상속으로 push 404, 첫 clone OAuth 멈춤, 쓰기 권한 없는 push 403, OAuth 토큰 만료로 한 번만 실패
 - [git 병합(3-way merge)과 리버트·체리픽이 섞일 때 결과](Git/git 병합(3-way merge)과 리버트·체리픽이 섞일 때 결과.md) — 공통 조상·양 끝 비교 규칙표, 넣고 뺀 변경의 상쇄, 리버트가 반대 브랜치로 넘어가는 조건, 리버트된 커밋 체리픽 실수, 작업트리에 잡힌 브랜치
-- [패치가 이미 들어갔는지 내용으로 판정하기(apply --check -R)](Git/패치가 이미 들어갔는지 내용으로 판정하기(apply --check -R).md) — 제목 대조의 한계, 거꾸로·그대로 적용 시험으로 있음·없음·일부 다름 판정, 임시 인덱스로 다른 커밋 기준 시험, 여러 시점 비교, 묶음 순서 시험 적용과 겹치는 수정 빼기
+- [패치가 이미 들어갔는지 내용으로 판정하기(apply --check -R)](Git/패치가 이미 들어갔는지 내용으로 판정하기(apply --check -R).md) — 제목 대조의 한계, 거꾸로·그대로 적용 시험으로 있음·없음·일부 다름 판정, 임시 인덱스로 다른 커밋 기준 시험, 여러 시점 비교, 묶음 순서 시험 적용과 겹치는 수정 빼기, 상대가 다른 파일에서 이미 고친 경우, 이미 들어간 패치를 다시 커밋해 지운 코드가 되살아나는 경우
 
 ## 인증·보안
 - [Keycloak audience(aud)와 azp 검증](인증·보안/Keycloak audience(aud)와 azp 검증.md) — aud·azp의 의미, Audience 매퍼 추가, API 서버 검증과 적용 순서
@@ -36,7 +36,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [Keycloak client credentials(Service accounts)로 사용자 없이 토큰 받기](인증·보안/Keycloak client credentials(Service accounts)로 사용자 없이 토큰 받기.md) — grant 방식 비교, DB 해시·만료 refresh token을 배치에 못 쓰는 이유, Service accounts 옵션과 service-account 계정 권한 인정, secret 무게 증가, 응답 ID 접미사 안전하게 떼기
 - [숨은 iframe으로 다른 시스템 SSO 입구를 먼저 호출하기](인증·보안/숨은 iframe으로 다른 시스템 SSO 입구를 먼저 호출하기.md) — 서버가 부르면 안 되는 이유, HttpOnly 토큰 넘기기, 클릭 때 선호출, onload 조용함·상한으로 끝 판정, 늦은 iframe 제거, 프레임 탈출과 sandbox, returnUrl 방식과 무한 루프 방지, 토큰 인코딩
 - [DB 계정 비밀번호 해시가 노출되는 조회와 대신 쓸 조회](인증·보안/DB 계정 비밀번호 해시가 노출되는 조회와 대신 쓸 조회.md) — SHOW GRANTS·SHOW CREATE USER·mysql.user의 해시, information_schema 권한 조회, 새었을 때 찾기·가리기·변경·노출 범위 줄이기, 지침만으로는 못 막는 점
-- [요청 값을 URL·파일 경로로 쓰는 서버 기능의 구멍(정적 파일 직접 접근·SSRF·경로 조작)](인증·보안/요청 값을 URL·파일 경로로 쓰는 서버 기능의 구멍(정적 파일 직접 접근·SSRF·경로 조작).md) — ID 숨기기가 대책이 아닌 이유, 판정 건너뛰는 요청 플래그·쿠키 속성, default-servlet-handler로 업로드 파일이 로그인 없이 받아짐, new URL(요청값)의 file://·내부망 SSRF, 파일명 ../ 경로 조작, 검사 대상 밖 경로 통과 규칙
+- [요청 값을 URL·파일 경로로 쓰는 서버 기능의 구멍(정적 파일 직접 접근·SSRF·경로 조작)](인증·보안/요청 값을 URL·파일 경로로 쓰는 서버 기능의 구멍(정적 파일 직접 접근·SSRF·경로 조작).md) — ID 숨기기가 대책이 아닌 이유, 판정 건너뛰는 요청 플래그·쿠키 속성, default-servlet-handler로 업로드 파일이 로그인 없이 받아짐, new URL(요청값)의 file://·내부망 SSRF, 파일명 ../ 경로 조작, 검사 대상 밖 경로 통과 규칙, 본문 그림을 서버가 읽는 기능, 이어 붙인 주소에 파라미터가 끼어드는 문제
 - [데스크톱 앱과 웹 시스템 SSO 연동 방향(암호화 ID 입구와 URL 스킴)](인증·보안/데스크톱 앱과 웹 시스템 SSO 연동 방향(암호화 ID 입구와 URL 스킴).md) — 앱→웹·웹→앱 방향 구분, 비밀번호 없이 복호화만으로 로그인하는 입구의 재전송·무결성·키 유출 점검, 사용자 정의 URL 스킴으로 앱 실행과 등록, 지금 브라우저에서 안 되는 ActiveX
 
 ## Java·Spring
@@ -67,6 +67,8 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [web.xml security-constraint로 http를 https로 리다이렉트하기](Java·Spring/web.xml security-constraint로 http를 https로 리다이렉트하기.md) — transport-guarantee CONFIDENTIAL, 목적지 포트는 WAS redirectPort, URL 패턴 범위, 철자 오류의 WAS별 차이, 앞단 TLS 종료 시 반복 리다이렉트
 - [OpenAPI 문서 화면(Scalar·Swagger UI) 노출 제어와 명세 JSON 보기](Java·Spring/OpenAPI 문서 화면(Scalar·Swagger UI) 노출 제어와 명세 JSON 보기.md) — 화면과 명세 경로의 역할, 설정값으로 따로 막기와 기본값, 재기동, CDN 의존과 Swagger UI 대체, 명세 받기·Postman Import, 브라우저·Notepad++ JSON 보기
 - [폐쇄망 빌드용 Maven 로컬 저장소 파일 골라 보내기](Java·Spring/폐쇄망 빌드용 Maven 로컬 저장소 파일 골라 보내기.md) — 변경 전·후 빌드 차이로 새 파일만 모으기, 전이 의존성과 첫 빌드 플러그인, _remote.repositories 제외, mvn -o 검증
+- [Maven 없이 JUnit만 따로 컴파일해 실행하기](Java·Spring/Maven 없이 JUnit만 따로 컴파일해 실행하기.md) — 서버가 읽는 출력 폴더를 건드리지 않는 이유, 별도 폴더 javac와 JUnitCore, 바뀐 파일로 테스트 고르기, 일부러 깨뜨려 확인
+- [설정 키가 없을 때 Spring 기동 실패와 사이트별 설정 파일](Java·Spring/설정 키가 없을 때 Spring 기동 실패와 사이트별 설정 파일.md) — 기본값 없는 @Value·@Scheduled, 빈 값과 키 없음의 차이, 설정 파일을 덮어쓰는 설치처에서 빠지는 bean·포인트컷, 커밋됨과 실행됨 구분
 
 ## DB·SQL
 - [AUTO_INCREMENT가 건너뛰며 증가하는 이유](DB·SQL/AUTO_INCREMENT가 건너뛰며 증가하는 이유.md) — auto_increment_increment와 Galera, LAST_INSERT_ID와 MAX의 차이, DDL에 따라온 덤프 시작값
@@ -90,7 +92,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [DELETE 후 INSERT 동시 실행 시 InnoDB 교착(FK 검사 잠금)](DB·SQL/DELETE 후 INSERT 동시 실행 시 InnoDB 교착(FK 검사 잠금).md) — 재저장 교착 증상, 인덱스 추가로 오히려 늘어난 이유, FK 검사 공유 간격 잠금과 끝 자리 INSERT, 해결 방법 비교, 트랜잭션 바깥 전체 재시도
 - [Oracle 접속 오류로 서비스명과 계정 문제 구분(ORA-12514·01017)](DB·SQL/Oracle 접속 오류로 서비스명과 계정 문제 구분(ORA-12514·01017).md) — 단계별 오류 의미, CDB 서비스명으로 붙으면 PDB 계정이 01017, 서비스명·SID URL 형식, 연속 시도로 계정 잠김 주의
 - [화면 표시 이름과 검색 조건 컬럼 맞추기(경로 이름·띄어쓰기 무시)](DB·SQL/화면 표시 이름과 검색 조건 컬럼 맞추기(경로 이름·띄어쓰기 무시).md) — 보이는 이름으로 검색이 안 되는 원인, 표시 컬럼 OR 추가와 기존 비교 유지, 공백 무시 비교, 이력 테이블은 코드로 현재 마스터 조회, 통합 검색에 없는 컬럼, AND/OR 괄호 누락
-- [로컬 개발용 Oracle 버전 고르기(12c 문법과 JDBC 드라이버)](DB·SQL/로컬 개발용 Oracle 버전 고르기(12c 문법과 JDBC 드라이버).md) — 12c 전용 문법 찾기, 드라이버 세대와 ORA-28040, 21c XE·23ai Free 한도, PDB 접속과 수동 시작
+- [로컬 개발용 Oracle 버전 고르기(12c 문법과 JDBC 드라이버)](DB·SQL/로컬 개발용 Oracle 버전 고르기(12c 문법과 JDBC 드라이버).md) — 12c·12.2 전용 문법 찾기, 서버와 같은 버전을 고르는 이유, 글자 비교와 실제 실행의 차이, 드라이버 세대와 ORA-28040, 21c XE·23ai Free 한도, PDB 접속과 수동 시작
 - [DB 변경 스크립트를 단계별 자동 롤백으로 실행하기](DB·SQL/DB 변경 스크립트를 단계별 자동 롤백으로 실행하기.md) — DDL 암묵적 커밋, 존재 확인·실행 전 값 기록·역순 되돌리기, 없는 부모 키 FK 실패, AUTO_INCREMENT에 0 넣기와 NO_AUTO_VALUE_ON_ZERO, EXPLAIN UPDATE
 - [Galera 클러스터 커밋 시점 데드락과 DB 세션 테이블](DB·SQL/Galera 클러스터 커밋 시점 데드락과 DB 세션 테이블.md) — 커밋 때 나는 Deadlock은 노드 간 인증 충돌, 복제 지연·시계 차이로 갓 만든 세션이 없음·만료로 읽혀 로그인 직후 튕김, 동시 세션 삭제 충돌, wsrep 상태 비교, 세션 테이블 비우기의 효과와 TRUNCATE 대신 DELETE
 
@@ -132,7 +134,8 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [커밋 메시지 Co-Authored-By 줄 끄기(attribution 설정)](Claude Code/커밋 메시지 Co-Authored-By 줄 끄기(attribution 설정).md) — settings.json attribution 항목, 적용 범위, push 전 커밋 메시지에서 줄 빼기와 diff 확인
 - [Claude Code 세션에서 Codex CLI로 교차 리뷰하기](Claude Code/Claude Code 세션에서 Codex CLI로 교차 리뷰하기.md) — 바깥 스크립트 방식의 문제(훅·비밀 diff·read-only 한계), 세션 안 스킬 절차와 판정표, 고른 diff만 보내기, 과정 보이게 하기, Windows 실행 정책·샌드박스 전역 설치 함정
 - [한 계정으로 여러 PC에서 Claude Code 쓰기](Claude Code/한 계정으로 여러 PC에서 Claude Code 쓰기.md) — PC별 인증, 공유 사용량 한도, PC마다 따로인 기록·설정, 약관
-- [Claude 데스크톱 앱 메모리 사용량과 세션 보관](Claude Code/Claude 데스크톱 앱 메모리 사용량과 세션 보관.md) — 세션 프로세스·렌더러·터미널 탭별 크기, 보관이 하는 일(탭 속 서버도 종료), 오래된 세션은 메모리 무관, 줄이는 순서
+- [Claude 데스크톱 앱 메모리 사용량과 세션 보관](Claude Code/Claude 데스크톱 앱 메모리 사용량과 세션 보관.md) — 세션 프로세스·렌더러·터미널 탭별 크기, 보관이 하는 일(탭 속 서버도 종료), 오래된 세션은 메모리 무관, 쉬는 세션 프로세스와 Remote Control, 안 쓴 세션 자동 보관, 줄이는 순서
+- [git worktree로 Claude Code 세션 나눠 쓰기](Claude Code/git worktree로 Claude Code 세션 나눠 쓰기.md) — 트리 세션이 받는 지침·메모리·훅, 무시 파일 복사, 폴더별 신뢰, 병렬 수 정하기, 지우기 전 확인과 ref 보관
 - [팀 지침 배포본 설치 때 기존 설정과의 충돌 처리](Claude Code/팀 지침 배포본 설치 때 기존 설정과의 충돌 처리.md) — 배포본에서 뺄 개인 환경 내용, 파일 종류별 덮어쓰기·합치기·보존, deny→ask→allow 우선, 설치/업데이트 판정·후보 많을 때·추적 중 파일 git rm --cached 주의, 빈·기존 파일 시험 저장소로 시험
 - [Claude in Chrome 확장 설치와 쓰는 법](Claude Code/Claude in Chrome 확장 설치와 쓰는 법.md) — 설치·로그인은 사용자가 직접, 세션 연결 확인과 전용 탭 그룹, 채팅에서 시키기와 옆 패널의 차이, 사용자 로그인 상태 재사용, 하지 않는 것
 - [Claude Code 코드 모드(Code Mode) 켜기와 제약](Claude Code/Claude Code 코드 모드(Code Mode) 켜기와 제약.md) — 도구 호출을 JS로 묶는 실험 기능, CLI 전용(앱·IDE 불가), 환경변수·settings.json env, isn't available 원인(로그인 만료), auto 모드가 코드를 실행 전 1회만 검사, 함께 꺼지는 기능, 세션 이동 제약
@@ -186,3 +189,5 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [주기 실행 스케줄러로 미리 알림 보내기(시간 오차와 값 의미 바꾸기)](기타/주기 실행 스케줄러로 미리 알림 보내기(시간 오차와 값 의미 바꾸기).md) — 창 방식 오차와 주기 줄이기, 저장된 값의 뜻을 바꿀 때 1회 변환·기본값·롤백, 파생 행 부모 키 실수와 보정 SQL, 경우표로 발송 시각 시험, 설정 행 없는 사용자에게 LEFT JOIN·COALESCE 기본값, 늦게 시작한 실행의 건너뜀, 한 값을 다중 선택으로 늘리기(자식 테이블·기존 칸 최솟값·마지막 알림 때 완료·ID+리드타임 키)
 - [웹 한글 편집기에 HTML 삽입 시 태그별 글꼴 적용](기타/웹 한글 편집기에 HTML 삽입 시 태그별 글꼴 적용.md) — p·div·span만 글꼴 반영, li·td·th·h·pre 안 글자는 굴림, span·p로 감싸 정규화, 본문 글꼴은 처음 글자에서 읽기, Ctrl+V 표 붙여넣기를 편집기 틀 paste 이벤트로 먼저 받아 폭 정리·가로채는 범위
 - [여러 비동기 응답을 모아 한 번 보내기와 화면 이탈·bfcache 처리](기타/여러 비동기 응답을 모아 한 번 보내기와 화면 이탈·bfcache 처리.md) — 영역별 완료 후 1회 전송, 조회 시작 기준 상한 타이머, 회차 번호로 늦은 응답 제외, beforeunload·pagehide 차단, pageshow persisted 복원, 행마다 값 초기화
+- [리눅스 셸 자동 로그아웃(TMOUT) 끄기](기타/리눅스 셸 자동 로그아웃(TMOUT) 끄기.md) — 세션·계정별 적용, readonly로 잠긴 경우, SSH·방화벽 유휴 제한과 keepalive
+- [응답 시작이 늦은 다운로드와 호출 쪽 제한 시간](기타/응답 시작이 늦은 다운로드와 호출 쪽 제한 시간.md) — 오류 뒤에 파일이 저장되는 이유, 먼저 답하고 계속 받기, 재클릭·동시 요청과 사본 이름, 늦은 실패 안내
