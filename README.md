@@ -6,7 +6,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - 같은 주제는 한 파일에 계속 보탭니다.
 
 ## Git
-- [git bundle 생성과 병합](Git/git bundle 생성과 병합.md) — 저장소를 파일 하나로 옮기는 방법, FETCH_HEAD로 병합하는 이유, --no-ff, 갈라진 브랜치만 merge-base 이후로 담기, commit-tree 이력 없는 스냅샷, 체크아웃 브랜치 fetch 거부, 원격 추적 이름으로 받기, 번들을 원격에 올릴 때 force 대신 확인 후 일반 push·force-with-lease, 해시만 다른 로컬 브랜치를 cherry 확인 후 reset --keep, 대소문자만 다른 원격 브랜치
+- [git bundle 생성과 병합](Git/git bundle 생성과 병합.md) — 저장소를 파일 하나로 옮기는 방법, FETCH_HEAD로 병합하는 이유, --no-ff, 갈라진 브랜치만 merge-base 이후로 담기, commit-tree 이력 없는 스냅샷, 체크아웃 브랜치 fetch 거부, 원격 추적 이름으로 받기, 번들을 원격에 올릴 때 force 대신 확인 후 일반 push·force-with-lease, 해시만 다른 로컬 브랜치를 cherry 확인 후 reset --keep, 대소문자만 다른 원격 브랜치, 릴리즈 브랜치 하나만 담아 복원·fsck·분할 zip 해시로 검증
 - [cherry-pick 충돌 해결과 검증](Git/cherry-pick 충돌 해결과 검증.md) — 선행 커밋 찾기와 순서, 충돌이 많은 이유 3가지, 선행 커밋 필요와 옆줄 겹침 구분, worktree·merge-tree 시험, 연속 작업 묶음 중간 시점 결함, push 전 rebase --onto로 하나 빼기, 공백만 다른 충돌, 검증 절차
 - [git stash 적용 충돌 알아보기와 오래된 stash 정리](Git/git stash 적용 충돌 알아보기와 오래된 stash 정리.md) — Stashed changes 표시와 MERGE_HEAD 부재, reflog로 stash 경위 추적, HEAD 쪽 해결, 보관 후 drop
 - [브랜치 간 미반영 커밋 찾기(작성자·커미터·patch-id)](Git/브랜치 간 미반영 커밋 찾기(작성자·커미터·patch-id).md) — 작성일·커밋일과 --since, 작성자·커미터 차이, 여러 표기 매핑, 역병합 구조에서 --cherry-pick이 짝을 못 찾는 이유
@@ -38,6 +38,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [DB 계정 비밀번호 해시가 노출되는 조회와 대신 쓸 조회](인증·보안/DB 계정 비밀번호 해시가 노출되는 조회와 대신 쓸 조회.md) — SHOW GRANTS·SHOW CREATE USER·mysql.user의 해시, information_schema 권한 조회, 새었을 때 찾기·가리기·변경·노출 범위 줄이기, 지침만으로는 못 막는 점
 - [요청 값을 URL·파일 경로로 쓰는 서버 기능의 구멍(정적 파일 직접 접근·SSRF·경로 조작)](인증·보안/요청 값을 URL·파일 경로로 쓰는 서버 기능의 구멍(정적 파일 직접 접근·SSRF·경로 조작).md) — ID 숨기기가 대책이 아닌 이유, 판정 건너뛰는 요청 플래그·쿠키 속성, default-servlet-handler로 업로드 파일이 로그인 없이 받아짐, new URL(요청값)의 file://·내부망 SSRF, 파일명 ../ 경로 조작, 검사 대상 밖 경로 통과 규칙, 본문 그림을 서버가 읽는 기능, 이어 붙인 주소에 파라미터가 끼어드는 문제
 - [데스크톱 앱과 웹 시스템 SSO 연동 방향(암호화 ID 입구와 URL 스킴)](인증·보안/데스크톱 앱과 웹 시스템 SSO 연동 방향(암호화 ID 입구와 URL 스킴).md) — 앱→웹·웹→앱 방향 구분, 비밀번호 없이 복호화만으로 로그인하는 입구의 재전송·무결성·키 유출 점검, 사용자 정의 URL 스킴으로 앱 실행과 등록, 지금 브라우저에서 안 되는 ActiveX
+- [HMAC 서명 토큰으로 서버 간 호출 인증하기](인증·보안/HMAC 서명 토큰으로 서버 간 호출 인증하기.md) — 관리자 세션을 발급하는 연동 입구·AES 복호화 인증·세션 바꿔치기 테스트 도구의 위험, HMAC 원리, 서명→만료→대상→일회성→발급자→범위 검증 순서, 대칭·비대칭 서명 비교, nonce 유니크 제약
 
 ## Java·Spring
 - [synchronized와 잠금 객체 나누기(lock striping)](Java·Spring/synchronized와 잠금 객체 나누기(lock striping).md) — 잠금 객체의 의미, 키 해시로 N개 잠금 고르기, JVM 한계
@@ -69,6 +70,8 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [폐쇄망 빌드용 Maven 로컬 저장소 파일 골라 보내기](Java·Spring/폐쇄망 빌드용 Maven 로컬 저장소 파일 골라 보내기.md) — 변경 전·후 빌드 차이로 새 파일만 모으기, 전이 의존성과 첫 빌드 플러그인, _remote.repositories 제외, mvn -o 검증
 - [Maven 없이 JUnit만 따로 컴파일해 실행하기](Java·Spring/Maven 없이 JUnit만 따로 컴파일해 실행하기.md) — 서버가 읽는 출력 폴더를 건드리지 않는 이유, 별도 폴더 javac와 JUnitCore, 바뀐 파일로 테스트 고르기, 일부러 깨뜨려 확인
 - [설정 키가 없을 때 Spring 기동 실패와 사이트별 설정 파일](Java·Spring/설정 키가 없을 때 Spring 기동 실패와 사이트별 설정 파일.md) — 기본값 없는 @Value·@Scheduled, 빈 값과 키 없음의 차이, 설정 파일을 덮어쓰는 설치처에서 빠지는 bean·포인트컷, 커밋됨과 실행됨 구분
+- [JNI jar와 네이티브 라이브러리(UnsatisfiedLinkError)](Java·Spring/JNI jar와 네이티브 라이브러리(UnsatisfiedLinkError).md) — jar는 다리일 뿐인 구조, OS별 파일 이름과 java.library.path, 오류 메시지로 단계 구분, 개발 PC용 모듈 따로 받기
+- [날짜 포맷과 Calendar가 기본 로캘을 따를 때 생기는 문제](Java·Spring/날짜 포맷과 Calendar가 기본 로캘을 따를 때 생기는 문제.md) — 지역 숫자 글자·불기·연호 달력, Locale.ROOT와 시간대 명시, 회계연도 한 곳에서 계산, 고정 시각 경계 테스트와 틀린 사본 확인
 
 ## DB·SQL
 - [AUTO_INCREMENT가 건너뛰며 증가하는 이유](DB·SQL/AUTO_INCREMENT가 건너뛰며 증가하는 이유.md) — auto_increment_increment와 Galera, LAST_INSERT_ID와 MAX의 차이, DDL에 따라온 덤프 시작값
@@ -140,6 +143,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [Claude in Chrome 확장 설치와 쓰는 법](Claude Code/Claude in Chrome 확장 설치와 쓰는 법.md) — 설치·로그인은 사용자가 직접, 세션 연결 확인과 전용 탭 그룹, 채팅에서 시키기와 옆 패널의 차이, 사용자 로그인 상태 재사용, 하지 않는 것
 - [Claude Code 코드 모드(Code Mode) 켜기와 제약](Claude Code/Claude Code 코드 모드(Code Mode) 켜기와 제약.md) — 도구 호출을 JS로 묶는 실험 기능, CLI 전용(앱·IDE 불가), 환경변수·settings.json env, isn't available 원인(로그인 만료), auto 모드가 코드를 실행 전 1회만 검사, 함께 꺼지는 기능, 세션 이동 제약
 - [Claude Code 사고 예산 키워드(ultrathink·think)](Claude Code/Claude Code 사고 예산 키워드(ultrathink·think).md) — 메시지에 넣는 키워드(슬래시 아님), think~ultrathink 단계, 그 메시지 한 번만 적용, effort 설정·멀티 에이전트와 차이, 쓸 때와 안 쓸 때
+- [긴 세션·서브에이전트의 토큰 사용과 세션 나누기](Claude Code/긴 세션·서브에이전트의 토큰 사용과 세션 나누기.md) — 호출마다 대화 전체가 다시 실리는 구조와 실측 규모, 인계 노트로 세션 나누기, 서브에이전트 범위·상한·가벼운 모델, 큰 출력은 파일로, 서브에이전트는 부모의 옛 지침을 받음
 
 ## 기타
 - [JavaScript var 스코프와 중첩 루프 버그](기타/JavaScript var 스코프와 중첩 루프 버그.md) — 함수 스코프로 루프 변수가 공유되는 원인과 증상, 수정 방법
@@ -190,4 +194,5 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [웹 한글 편집기에 HTML 삽입 시 태그별 글꼴 적용](기타/웹 한글 편집기에 HTML 삽입 시 태그별 글꼴 적용.md) — p·div·span만 글꼴 반영, li·td·th·h·pre 안 글자는 굴림, span·p로 감싸 정규화, 본문 글꼴은 처음 글자에서 읽기, Ctrl+V 표 붙여넣기를 편집기 틀 paste 이벤트로 먼저 받아 폭 정리·가로채는 범위
 - [여러 비동기 응답을 모아 한 번 보내기와 화면 이탈·bfcache 처리](기타/여러 비동기 응답을 모아 한 번 보내기와 화면 이탈·bfcache 처리.md) — 영역별 완료 후 1회 전송, 조회 시작 기준 상한 타이머, 회차 번호로 늦은 응답 제외, beforeunload·pagehide 차단, pageshow persisted 복원, 행마다 값 초기화
 - [리눅스 셸 자동 로그아웃(TMOUT) 끄기](기타/리눅스 셸 자동 로그아웃(TMOUT) 끄기.md) — 세션·계정별 적용, readonly로 잠긴 경우, SSH·방화벽 유휴 제한과 keepalive
+- [좌우 분할 목록·미리보기 레이아웃의 폭 계산 버그](기타/좌우 분할 목록·미리보기 레이아웃의 폭 계산 버그.md) — 프레임 폭 기준 0px 숨김, px 고정 폭과 스크롤바로 아랫줄 밀림, 따로 반올림한 폭의 빈 공간, 높이 여분 스크롤, catch가 삼킨 오타·빈 목록, 측정 스니펫
 - [응답 시작이 늦은 다운로드와 호출 쪽 제한 시간](기타/응답 시작이 늦은 다운로드와 호출 쪽 제한 시간.md) — 오류 뒤에 파일이 저장되는 이유, 먼저 답하고 계속 받기, 재클릭·동시 요청과 사본 이름, 늦은 실패 안내

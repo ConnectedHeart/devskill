@@ -1,6 +1,6 @@
 # git bundle 생성과 병합
 
-> 분류: Git · 최근 갱신: 2026-11-18
+> 분류: Git · 최근 갱신: 2026-12-02
 
 ## 한 줄 요약
 `git bundle`은 저장소(또는 일부 브랜치)를 파일 하나로 묶어 네트워크 없이 옮기는 방법이고, 받는 쪽에서는 그 파일을 원격 저장소처럼 clone/fetch 한다.
@@ -137,6 +137,22 @@ cat repo.bundle.part* > repo.bundle                     # 받는 쪽에서 합�
 git bundle verify repo.bundle
 ```
 
+### 9) 릴리즈 브랜치 하나만 전달용으로 만들고 검증하기
+```bash
+git fetch origin                                          # 원격 최신부터 받기
+git branch -f release-x origin/release-x                  # 로컬 브랜치를 원격 끝에 맞춤
+git bundle create ../app-release-x.bundle release-x       # 그 브랜치 이름 하나 + 전체 이력
+git bundle verify ../app-release-x.bundle                 # "complete history" 확인
+git clone ../app-release-x.bundle -b release-x /tmp/chk   # 실제로 복원해 보기(짧은 경로에서)
+git -C /tmp/chk rev-parse HEAD                            # 원격 끝 커밋과 같은지
+git -C /tmp/chk fsck
+```
+```powershell
+# 분할 zip으로 나눴다면 풀어 낸 번들이 원본과 같은지 해시로 비교
+Get-FileHash .\app-release-x.bundle -Algorithm SHA256
+Get-FileHash .\unzipped\app-release-x.bundle -Algorithm SHA256
+```
+
 ## 주의할 점
 - 번들은 브랜치명으로 만든다. `HEAD`로 만들면 번들 안에 브랜치 이름이 없어 `git fetch <번들> <브랜치>`를 쓸 수 없다.
 - 로컬 브랜치 기준으로 담긴다. 원격 최신을 담으려면 먼저 pull 한다. 번들 결과를 보고할 때는 끝 커밋 해시와 "fetch 안 했음"을 같이 적는다.
@@ -144,7 +160,9 @@ git bundle verify repo.bundle
 - 번들 파일은 저장소 밖에 만들어야 실수로 커밋되지 않는다.
 - 이력을 공유하지 않는 저장소끼리는 merge가 거부된다. `--allow-unrelated-histories`는 사실상 전체 충돌이므로 `git format-patch` → `git am`이 낫다.
 - 저장소에 커밋된 설정 파일의 비밀값도 번들에 그대로 들어간다. 반출 전에 확인한다.
-- 번들은 이미 압축되어 있어 분할할 때는 무압축으로 나눠도 된다. 윈도우 기본 압축 풀기는 분할 zip을 지원하지 않는다.
+- 번들은 이미 압축되어 있어 분할할 때는 무압축으로 나눠도 된다. 윈도우 기본 압축 풀기는 분할 zip을 지원하지 않는다. 분할 zip(`.z01`·`.zip`)은 조각을 같은 폴더에 두고 `.zip`을 7-Zip 같은 도구로 연다. 나눈 뒤에는 풀어 낸 파일의 해시를 원본과 비교한다.
+- 대형 번들을 복원 시험할 때 경로가 긴 임시 폴더를 쓰면 Windows 경로 길이 제한으로 파일 풀기 단계에서 경고가 날 수 있다. 커밋·트리 확인(`fsck`)과 파일 풀기 문제는 따로 판단하고, 짧은 경로에서 다시 해 본다.
+- 전달용 번들을 만들기 전에 fetch해 원격 최신을 담고, 보고에 브랜치 이름·끝 커밋·커밋 수를 같이 적는다.
 
 ## 참고
 - Git 공식 문서: git-bundle, git-fetch(FETCH_HEAD), git-merge(--no-ff)
