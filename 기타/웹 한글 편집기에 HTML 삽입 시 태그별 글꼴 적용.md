@@ -1,6 +1,6 @@
 # 웹 한글 편집기에 HTML 삽입 시 태그별 글꼴 적용
 
-> 분류: 기타 · 최근 갱신: 2026-11-23
+> 분류: 기타 · 최근 갱신: 2026-12-09
 
 ## 한 줄 요약
 웹 기반 한글(HWP) 편집기에 HTML을 넣으면 `p`·`div`·`span`에 준 글꼴 style만 반영되고, `li`·`td`·`th`·`h1~h6`·`pre` 바로 안의 글자는 style을 줘도 HTML 기본 글꼴(굴림 10pt 등)로 들어간다. 글자를 `span`이나 `p`로 감싸서 넘기면 본문 글꼴로 맞출 수 있다.
@@ -33,6 +33,13 @@
 - 넣을 때 정리: 표·칸·감싼 요소의 폭·여백·float·display·nowrap style을 지우고 표에 `width="100%"`, 글자는 커서 자리 글꼴로 위의 정규화를 똑같이 적용. 선택 영역이 있으면 기본 붙여넣기처럼 지우고 넣고, 문단 중간·끝이면 새 문단에서 시작한다.
 - 표 없는 HTML까지 가로채 글꼴을 맞추면 다른 웹 페이지에서 복사한 글의 글꼴까지 모두 바뀐다. 특정 출처만 고르려면 그 출처가 클립보드에 넣는 실제 HTML 샘플이 필요하다.
 - 헤드리스 브라우저에서는 편집기 기본 붙여넣기가 끝나지 않는 경우가 있어, 수정 전 증상 재현과 최종 확인은 실제 브라우저로 한다.
+
+### 외부 HTML(AI 답변 등)을 본문 끝에 넣을 때: 살균·그림 분리·평문
+- 순서: HTML 살균(스크립트·이벤트 속성·id·class 제거, 링크는 http·https만, 그림은 `data:`만) → 그림을 자리 표시 글자(`[[IMG_1]]` 같은 고유 문자열)로 바꿈 → 위의 글꼴 정규화(글꼴은 본문 처음 글자에서 읽기) → 본문 필드 끝으로 이동해 HTML로 넣기(기존 본문이 있으면 새 문단) → 자리 표시를 편집기 찾기 API로 찾아 지우고 그 자리에 그림 넣기 API로 삽입.
+- 그림을 HTML 안에 두지 않는 이유: data URI 그림이 든 HTML 변환은 수 초~수십 초가 걸릴 수 있어, 응답 제한 시간이 있는 호출(예: 위젯 액션 5초)을 넘긴다. 그림만 따로 넣는 API는 0.2초 안쪽이었다. 크기는 들어갈 칸(또는 용지) 폭에 맞춰 비율대로 줄인다(화면 96px ≈ 25mm 환산).
+- 평문 답변은 줄바꿈을 `\r`로 바꿔 유니코드 텍스트 형식으로 넣는다.
+- 붙여넣기 가로채기를 다른 시스템(다른 서버 언어)에 옮길 때도 서버 코드는 필요 없고 JS만 있으면 되지만, 편집기 iframe이 페이지와 **같은 출처**여야 한다. 다르면 iframe 안에 이벤트를 달 수 없으니 리버스 프록시로 출처를 맞춘다.
+- 생성 쪽이 HTML과 평문 두 형식 중 무엇을 보낼지 고를 수 있는 구조라면, 받는 쪽은 둘 다 처리해야 한다(HTML을 요청해도 평문이 오는 경우가 있음).
 
 ## 핵심 코드
 ```javascript
@@ -79,6 +86,36 @@ function installTablePasteFix(frameWin, editor, getCursorFont) {
     box.querySelectorAll('table').forEach(function (t) { t.setAttribute('width', '100%'); });
     editor.insertHtmlAtCursor(normalizeForHwp(box, getCursorFont()));  // 편집기 API 이름으로 바꾼다
   }, true);                                                           // 캡처 단계
+}
+```
+
+```javascript
+// 외부 HTML을 본문 끝에 넣기: 살균 → 그림 자리 표시 → 정규화 → 삽입 → 그림만 따로 넣기
+function appendExternalHtml(editor, rawHtml, bodyFont) {
+  var clean = DOMPurify.sanitize(rawHtml, {
+    FORBID_ATTR: ['id', 'class'],
+    ALLOWED_URI_REGEXP: /^(?:https?:|data:image\/)/i      // 링크 http(s), 그림 data:만
+  });
+  var box = document.createElement('div');
+  box.innerHTML = clean;
+  var images = [];
+  box.querySelectorAll('img').forEach(function (img, i) {
+    var mark = '[[IMG_' + Date.now() + '_' + i + ']]';
+    images.push({ mark: mark, src: img.src, w: img.width });
+    img.replaceWith(document.createTextNode(mark));
+  });
+  editor.moveToBodyEnd();                                   // 본문 필드 끝으로
+  editor.insertHtml(normalizeForHwp(box, bodyFont));
+  images.forEach(function (im) {
+    if (editor.findAndDelete(im.mark)) {                    // 찾아서 지운 자리에
+      editor.insertPicture(im.src, fitWidthMm(im.w));       // 칸·용지 폭에 맞춰 축소
+    }
+  });
+}
+// 평문은 줄바꿈을 \r로 바꿔 텍스트 형식으로
+function appendPlainText(editor, text) {
+  editor.moveToBodyEnd();
+  editor.insertText(text.replace(/\r?\n/g, '\r'));
 }
 ```
 
