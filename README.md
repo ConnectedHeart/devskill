@@ -70,7 +70,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [OpenAPI 문서 화면(Scalar·Swagger UI) 노출 제어와 명세 JSON 보기](Java·Spring/OpenAPI 문서 화면(Scalar·Swagger UI) 노출 제어와 명세 JSON 보기.md) — 화면과 명세 경로의 역할, 설정값으로 따로 막기와 기본값, 재기동, CDN 의존과 Swagger UI 대체, 명세 받기·Postman Import, 브라우저·Notepad++ JSON 보기
 - [폐쇄망 빌드용 Maven 로컬 저장소 파일 골라 보내기](Java·Spring/폐쇄망 빌드용 Maven 로컬 저장소 파일 골라 보내기.md) — 변경 전·후 빌드 차이로 새 파일만 모으기, 전이 의존성과 첫 빌드 플러그인, _remote.repositories 제외, mvn -o 검증
 - [Maven 없이 JUnit만 따로 컴파일해 실행하기](Java·Spring/Maven 없이 JUnit만 따로 컴파일해 실행하기.md) — 서버가 읽는 출력 폴더를 건드리지 않는 이유, 별도 폴더 javac와 JUnitCore, 바뀐 파일로 테스트 고르기, 일부러 깨뜨려 확인
-- [설정 키가 없을 때 Spring 기동 실패와 사이트별 설정 파일](Java·Spring/설정 키가 없을 때 Spring 기동 실패와 사이트별 설정 파일.md) — 기본값 없는 @Value·@Scheduled, 빈 값과 키 없음의 차이, 설정 파일을 덮어쓰는 설치처에서 빠지는 bean·포인트컷, 커밋됨과 실행됨 구분
+- [설정 키가 없을 때 Spring 기동 실패와 사이트별 설정 파일](Java·Spring/설정 키가 없을 때 Spring 기동 실패와 사이트별 설정 파일.md) — 기본값 없는 @Value·@Scheduled, 빈 값과 키 없음의 차이, 설정 파일을 덮어쓰는 설치처에서 빠지는 bean·포인트컷, 커밋됨과 실행됨 구분, cron 기본값 `-`로 기본 꺼짐 스케줄러(매 주기 깨어나 건너뛰기와 비교)
 - [JNI jar와 네이티브 라이브러리(UnsatisfiedLinkError)](Java·Spring/JNI jar와 네이티브 라이브러리(UnsatisfiedLinkError).md) — jar는 다리일 뿐인 구조, OS별 파일 이름과 java.library.path, 오류 메시지로 단계 구분, 개발 PC용 모듈 따로 받기
 - [날짜 포맷과 Calendar가 기본 로캘을 따를 때 생기는 문제](Java·Spring/날짜 포맷과 Calendar가 기본 로캘을 따를 때 생기는 문제.md) — 지역 숫자 글자·불기·연호 달력, Locale.ROOT와 시간대 명시, 회계연도 한 곳에서 계산, 고정 시각 경계 테스트와 틀린 사본 확인
 
@@ -95,7 +95,8 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [화면 표시 이름과 검색 조건 컬럼 맞추기(경로 이름·띄어쓰기 무시)](DB·SQL/화면 표시 이름과 검색 조건 컬럼 맞추기(경로 이름·띄어쓰기 무시).md) — 보이는 이름으로 검색이 안 되는 원인, 표시 컬럼 OR 추가와 기존 비교 유지, 공백 무시 비교, 이력 테이블은 코드로 현재 마스터 조회, 통합 검색에 없는 컬럼, AND/OR 괄호 누락
 - [DB 변경 스크립트를 단계별 자동 롤백으로 실행하기](DB·SQL/DB 변경 스크립트를 단계별 자동 롤백으로 실행하기.md) — DDL 암묵적 커밋, 존재 확인·실행 전 값 기록·역순 되돌리기, 없는 부모 키 FK 실패, AUTO_INCREMENT에 0 넣기와 NO_AUTO_VALUE_ON_ZERO, EXPLAIN UPDATE
 - [Galera 클러스터 커밋 시점 데드락과 DB 세션 테이블](DB·SQL/Galera 클러스터 커밋 시점 데드락과 DB 세션 테이블.md) — 커밋 때 나는 Deadlock은 노드 간 인증 충돌, 복제 지연·시계 차이로 갓 만든 세션이 없음·만료로 읽혀 로그인 직후 튕김, 동시 세션 삭제 충돌, wsrep 상태 비교, 세션 테이블 비우기의 효과와 TRUNCATE 대신 DELETE
-- [논리 삭제 플래그를 뷰에서 거를 때 자식 데이터 조회가 깨지는 문제](DB·SQL/논리 삭제 플래그를 뷰에서 거를 때 자식 데이터 조회가 깨지는 문제.md) — 부모 삭제 검사를 우회하면 생기는 일, INNER JOIN 뷰로 상세 0건·get(0) 오류, 목록엔 보이고 열면 깨짐, 상태 칸과 삭제 칸 구분, 선택 목록과 기존 조회 분리
+- [논리 삭제 플래그를 뷰에서 거를 때 자식 데이터 조회가 깨지는 문제](DB·SQL/논리 삭제 플래그를 뷰에서 거를 때 자식 데이터 조회가 깨지는 문제.md) — 부모 삭제 검사를 우회하면 생기는 일, INNER JOIN 뷰로 상세 0건·get(0) 오류, 목록엔 보이고 열면 깨짐, 상태 칸과 삭제 칸 구분, 선택 목록과 기존 조회 분리, 사용 여부 칸을 따로 두는 설계(뷰엔 열만·새 선택 쿼리에만 조건·서버 차단·자식 상태로 삭제/중지/거부 판정과 행 잠금·조건부 UPDATE·덤프 끝 뷰 재정의)
+- [공유 시험 DB를 기준 상태로 되돌리는 회귀 시험과 다른 작업 데이터 보호(상태 지문)](DB·SQL/공유 시험 DB를 기준 상태로 되돌리는 회귀 시험과 다른 작업 데이터 보호(상태 지문).md) — 기준본 되돌리기가 남의 준비 데이터를 지우는 이유, 다르면 멈추기, 쓸 때마다 지문을 잠금 파일에 남겨 끊긴 실행 흔적과 이후 쓰기 구분, 작업별 스키마 복제
 
 ### Oracle
 - [Oracle DB 링크와 원격 객체 존재 확인](DB·SQL/Oracle/Oracle DB 링크와 원격 객체 존재 확인.md) — 링크 존재·접속·원격 객체·읽기 권한 단계별 확인, 단계별 ORA 오류 의미, 시노님, 링크 세션 닫기
@@ -104,12 +105,13 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [PL-SQL 패키지 명세·본문과 프로시저 시그니처](DB·SQL/Oracle/PL-SQL 패키지 명세·본문과 프로시저 시그니처.md) — 스펙·바디(선언부·구현부), 블록의 선언부·실행부·예외처리부, 시그니처·형식/실제 파라미터 용어, user_arguments 조회
 
 ## 네트워크
-- [LDAP 연결 끊김 원인 구분](네트워크/LDAP 연결 끊김 원인 구분.md) — 오류 메시지별 의미, TTL 비교로 끊은 주체 찾기
+- [LDAP 연결 끊김 원인 구분](네트워크/LDAP 연결 끊김 원인 구분.md) — 오류 메시지별 의미, TTL 비교로 끊은 주체 찾기, 출발지 IP 등록제 디렉터리와 NAT 후 IP·기존 등록 재사용·이중화 서버
 - [SSH 공개키 인증과 비대화형 실행 옵션](네트워크/SSH 공개키 인증과 비대화형 실행 옵션.md) — ssh-copy-id와 Windows 대체 명령, BatchMode 등 -o 옵션, 종료 코드 255와 오류 구분
 - [WAF 웹 애플리케이션 방화벽과 오탐 대응](네트워크/WAF 웹 애플리케이션 방화벽과 오탐 대응.md) — L7 검사와 룰셋, 정상 입력 403 오탐 증상, 서버 로그에 요청이 없으면 의심, 예외 등록·인코딩
 - [HTTP Range 요청과 206 응답(미디어 재생 프록시)](네트워크/HTTP Range 요청과 206 응답(미디어 재생 프록시).md) — audio 태그의 구간 요청, iOS Safari 206 필수, 2단 프록시에서 상태코드·Content-Range 전달, RestTemplate 대신 직접 스트림 중계, 탭 즉시 재생
 - [SSH config Host 별칭과 hosts 파일의 차이](네트워크/SSH config Host 별칭과 hosts 파일의 차이.md) — git 원격의 짧은 호스트명 정체, SSH만 해석되어 ping은 안 됨, ssh -G 확인, IP로 접속하면 별칭 블록의 ssh-rsa 허용이 빠져 no matching host key type
 - [URL·쿼리 문자열 길이 제한(브라우저와 서버별)](네트워크/URL·쿼리 문자열 길이 제한(브라우저와 서버별).md) — 브라우저 2MB와 서버별 기본값(Tomcat·Apache·nginx 8KB, IIS 쿼리 2,048자), 인코딩·이중 인코딩 길이 증가, returnUrl 붙일 때 상한과 대안 경로
+- [닫힌 로컬 포트 연결이 2초씩 걸리는 문제와 받자마자 끊는 싱크 포트](네트워크/닫힌 로컬 포트 연결이 2초씩 걸리는 문제와 받자마자 끊는 싱크 포트.md) — 시험 환경 알림 발송 실패마다 약 2초 대기, refused와 reset 차이, 시험 동안 RST로 끊는 별도 프로세스, 다른 방법과 비교, 측정 코드
 
 ### 웹소켓
 - [WebSocket 기본 개념과 Java·브라우저 문법](네트워크/웹소켓/WebSocket 기본 개념과 Java·브라우저 문법.md) — HTTP와 차이, 핸드셰이크·세션·프레임·ping/pong 용어, JSR-356 생명주기 어노테이션, 연결별 인스턴스와 Spring 빈, Configurator 쿠키·Origin, 동기·비동기 전송, 브라우저 API, STOMP·SockJS 관계
@@ -137,14 +139,14 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [권한 규칙으로 특정 명령만 자동 허용하기](Claude Code/권한 규칙으로 특정 명령만 자동 허용하기.md) — ask가 allow보다 우선, 입력 검사 래퍼만 allow, 자동 허용을 거둘 때의 함정, 지침 파일 보호의 빈틈, 자동 모드에서도 ask가 묻는 이유, 파일 이름 포함 ask를 쓰기 형태로 좁히기
 - [MCP 서버 도입 판단과 Serena(jdtls)](Claude Code/MCP 서버 도입 판단과 Serena(jdtls).md) — MCP 장점, 망 분리 환경에서 안 맞는 이유, 로컬 DB 읽기 전용 조건, jdtls·Serena와 grep 비교
 - [훅(hook) 작성 요령](Claude Code/훅(hook) 작성 요령.md) — 빠르게 끝내는 방법, 훅 출력이 컨텍스트로 들어가는 점, SubagentStart/Stop과 Stop 훅에 끊기는 백그라운드 서브에이전트, PowerShell 5.1 입력 인코딩(CP949)으로 JSON 해석 실패, 도구 호출마다 도는 훅의 비용 줄이기(동기 훅 하나·백그라운드 기록·작은 상태 파일)
-- [예약 작업 무인 실행과 권한 규칙](Claude Code/예약 작업 무인 실행과 권한 규칙.md) — 고정 스크립트와 좁은 허용 규칙, 놓친 날 보충 장치의 구멍(UserPromptSubmit 훅으로 무인 세션 구분), 권한 요청 대기로 멈춘 실행, 목차 기반 요약
+- [예약 작업 무인 실행과 권한 규칙](Claude Code/예약 작업 무인 실행과 권한 규칙.md) — 고정 스크립트와 좁은 허용 규칙, 놓친 날 보충 장치의 구멍(UserPromptSubmit 훅으로 무인 세션 구분), 권한 요청 대기로 멈춘 실행, 목차 기반 요약, 훅 시간 초과 때 "확인함" 표시만 남는 순서 문제와 캐시, 무인 실행에서 멈춘 호출 유형(상위 폴더 검색·이름의 ~·허용된 스크립트)
 - [로컬 환경 전환 불가 메시지](Claude Code/로컬 환경 전환 불가 메시지.md) — 메시지가 나오는 경우, + 버튼 세션은 실제로 로컬 실행, 재시작·폴더 재지정·정책 확인 순서
 - [Agent Skills SKILL.md 위치(Claude Code와 Codex)](Claude Code/Agent Skills SKILL.md 위치(Claude Code와 Codex).md) — SKILL.md 표준, .claude/skills와 .agents/skills 차이, AGENTS.md에 핵심 규칙 두기, 규칙·절차 분리 기준, CLAUDE.md import, 폴더 링크, Codex에 빠지는 것(경로별 노트·훅·읽기 차단)과 전역 지침·신뢰 경로·info/exclude, codex.cmd
 - [커밋 메시지 Co-Authored-By 줄 끄기(attribution 설정)](Claude Code/커밋 메시지 Co-Authored-By 줄 끄기(attribution 설정).md) — settings.json attribution 항목, 적용 범위, push 전 커밋 메시지에서 줄 빼기와 diff 확인
 - [Claude Code 세션에서 Codex CLI로 교차 리뷰하기](Claude Code/Claude Code 세션에서 Codex CLI로 교차 리뷰하기.md) — 바깥 스크립트 방식의 문제(훅·비밀 diff·read-only 한계), 세션 안 스킬 절차와 판정표, 고른 diff만 보내기, 과정 보이게 하기, Windows 실행 정책·샌드박스 전역 설치 함정
 - [한 계정으로 여러 PC에서 Claude Code 쓰기](Claude Code/한 계정으로 여러 PC에서 Claude Code 쓰기.md) — PC별 인증, 공유 사용량 한도, PC마다 따로인 기록·설정, 약관
 - [Claude 데스크톱 앱 메모리 사용량과 세션 보관](Claude Code/Claude 데스크톱 앱 메모리 사용량과 세션 보관.md) — 세션 프로세스·렌더러·터미널 탭별 크기, 보관이 하는 일(탭 속 서버도 종료), 오래된 세션은 메모리 무관, 쉬는 세션 프로세스와 Remote Control, 안 쓴 세션 자동 보관, 줄이는 순서
-- [git worktree로 Claude Code 세션 나눠 쓰기](Claude Code/git worktree로 Claude Code 세션 나눠 쓰기.md) — 트리 세션이 받는 지침·메모리·훅, 무시 파일 복사, 폴더별 신뢰, 병렬 수 정하기, 지우기 전 확인과 ref 보관
+- [git worktree로 Claude Code 세션 나눠 쓰기](Claude Code/git worktree로 Claude Code 세션 나눠 쓰기.md) — 트리 세션이 받는 지침·메모리·훅, 무시 파일 복사, 폴더별 신뢰, 병렬 수 정하기, 지우기 전 확인과 ref 보관, 트리끼리 공유되는 것과 겹치는 수정 원칙, merge-tree로 미리 충돌 보기, 자리 모자랄 때 트리만 지우고 브랜치 남기기
 - [팀 지침 배포본 설치 때 기존 설정과의 충돌 처리](Claude Code/팀 지침 배포본 설치 때 기존 설정과의 충돌 처리.md) — 배포본에서 뺄 개인 환경 내용, 파일 종류별 덮어쓰기·합치기·보존, deny→ask→allow 우선, 설치/업데이트 판정·후보 많을 때·추적 중 파일 git rm --cached 주의, 빈·기존 파일 시험 저장소로 시험
 - [Claude in Chrome 확장 설치와 쓰는 법](Claude Code/Claude in Chrome 확장 설치와 쓰는 법.md) — 설치·로그인은 사용자가 직접, 세션 연결 확인과 전용 탭 그룹, 채팅에서 시키기와 옆 패널의 차이, 사용자 로그인 상태 재사용, 하지 않는 것
 - [Claude Code 코드 모드(Code Mode) 켜기와 제약](Claude Code/Claude Code 코드 모드(Code Mode) 켜기와 제약.md) — 도구 호출을 JS로 묶는 실험 기능, CLI 전용(앱·IDE 불가), 환경변수·settings.json env, isn't available 원인(로그인 만료), auto 모드가 코드를 실행 전 1회만 검사, 함께 꺼지는 기능, 세션 이동 제약
@@ -152,7 +154,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [긴 세션·서브에이전트의 토큰 사용과 세션 나누기](Claude Code/긴 세션·서브에이전트의 토큰 사용과 세션 나누기.md) — 호출마다 대화 전체가 다시 실리는 구조와 실측 규모, 월별 사용량 증가를 호출 수·컨텍스트 구간·작업 단계로 나눠 원인 찾기(세션 기록 집계 스크립트), 인계 노트로 세션 나누기, 서브에이전트 범위·상한·가벼운 모델, 큰 출력은 파일로, 서브에이전트는 부모의 옛 지침을 받음
 - [반복 검증 단계를 스크립트·훅으로 옮기기와 서브에이전트 쓸 곳](Claude Code/반복 검증 단계를 스크립트·훅으로 옮기기와 서브에이전트 쓸 곳.md) — 결정론적 단계를 한 방 실행기로(판정 몇 줄·종료 코드 3종), PostToolUse 표시+Stop 훅 한 번만 막기와 빈틈, 검토형은 맞고 원인 분석은 안 맞는 서브에이전트, 지시문 상한 문장이 maxTurns를 이기는 문제, 호출 경로 추출 프로그램, JSON 케이스 재현 틀
 - [대화 기록(jsonl)으로 작업 관제 대시보드와 헤드리스 실행기 만들기](Claude Code/대화 기록(jsonl)으로 작업 관제 대시보드와 헤드리스 실행기 만들기.md) — jsonl·세션 파일 수집, node:sqlite와 한글 FTS5, cleanupPeriodDays와 rebuild 보존, 곁가지·예약 세션 턴 누락과 턴 시간 부풀음, 응답 id별 토큰, 증거로만 "검증됨", 작업 중심 구조, claude -p 계획→resume 개발·--max-budget-usd·가드 훅
-- [헤드리스 claude -p 실행의 진행 표시·앱 목록 넣기·비용 표시](Claude Code/헤드리스 claude -p 실행의 진행 표시·앱 목록 넣기·비용 표시.md) — claude --desktop --resume로 앱에 넣기, 답 글 진행 줄을 stream-json에서 읽기와 누락 처리, 병렬 묶음 표시, total_cost_usd는 환산값·API 키가 있으면 종량 청구, Stop 훅 알림 빈틈, API 시간 초과
+- [헤드리스 claude -p 실행의 진행 표시·앱 목록 넣기·비용 표시](Claude Code/헤드리스 claude -p 실행의 진행 표시·앱 목록 넣기·비용 표시.md) — claude --desktop --resume로 앱에 넣기, 답 글 진행 줄을 stream-json에서 읽기와 누락 처리, 병렬 묶음 표시, total_cost_usd는 환산값·API 키가 있으면 종량 청구, Stop 훅 알림 빈틈, API 시간 초과, --resume 실행 비용은 누적값이라 증분으로 저장, apiKeySource와 요금 확인 위치, --fork-session plan 모드로 실행 중 작업에 묻기, 단계 경계 새 세션·자동 압축 창, cmd /k 창이 안 닫힘
 
 ## 기타
 - [JavaScript var 스코프와 중첩 루프 버그](기타/JavaScript var 스코프와 중첩 루프 버그.md) — 함수 스코프로 루프 변수가 공유되는 원인과 증상, 수정 방법
