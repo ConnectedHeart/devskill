@@ -73,6 +73,9 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [설정 키가 없을 때 Spring 기동 실패와 사이트별 설정 파일](Java·Spring/설정 키가 없을 때 Spring 기동 실패와 사이트별 설정 파일.md) — 기본값 없는 @Value·@Scheduled, 빈 값과 키 없음의 차이, 설정 파일을 덮어쓰는 설치처에서 빠지는 bean·포인트컷, 커밋됨과 실행됨 구분, cron 기본값 `-`로 기본 꺼짐 스케줄러(매 주기 깨어나 건너뛰기와 비교)
 - [JNI jar와 네이티브 라이브러리(UnsatisfiedLinkError)](Java·Spring/JNI jar와 네이티브 라이브러리(UnsatisfiedLinkError).md) — jar는 다리일 뿐인 구조, OS별 파일 이름과 java.library.path, 오류 메시지로 단계 구분, 개발 PC용 모듈 따로 받기
 - [목록 API 경계값 입력으로 나는 500 막기(음수 쪽 번호·빈 검색 XML)](Java·Spring/목록 API 경계값 입력으로 나는 500 막기(음수 쪽 번호·빈 검색 XML).md) — "0이면 1"만으로 새는 음수 페이징, 범위 밖 쪽의 음수 남은 행, null 검색 조건 NPE, 실패 때 빈 Document를 돌려주는 파서 도우미, 빈 목록·실패 응답으로 계약 안에서 처리
+- [StringBuilder와 StringBuffer 차이](Java·Spring/StringBuilder와 StringBuffer 차이.md) — 동기화 유무, StringBuffer가 드물게 필요한 이유(메소드 단위 원자성 한계), 반복문 += 대신 append·초기 용량, String.join·StringJoiner
+- [짝 없는 서로게이트(surrogate)와 XML 파싱 실패](Java·Spring/짝 없는 서로게이트(surrogate)와 XML 파싱 실패.md) — char 두 칸 쌍, 칸 단위 자르기로 반쪽이 남는 경우, 한 행 때문에 XML 전체 파싱 실패, DB에서 읽은 값엔 드문 이유, 코드 포인트 단위 자르기·XML 허용 문자 거르기
+- [OOM이 난 요청과 원인 요청 구분하기와 대량 목록 응답 메모리 줄이기](Java·Spring/OOM이 난 요청과 원인 요청 구분하기와 대량 목록 응답 메모리 줄이기.md) — 터진 자리≠원인, 로그 공백 대신 5분 단위 처리 시간 분포, 페이징 없는 전체 조회+문자열→DOM→문자열 복사, 값 직접 쓰기와 바이트 비교, skip/max로 상한+1 읽기, 호출처 확인 후 상한 범위 좁히기
 - [날짜 포맷과 Calendar가 기본 로캘을 따를 때 생기는 문제](Java·Spring/날짜 포맷과 Calendar가 기본 로캘을 따를 때 생기는 문제.md) — 지역 숫자 글자·불기·연호 달력, Locale.ROOT와 시간대 명시, 회계연도 한 곳에서 계산, 고정 시각 경계 테스트와 틀린 사본 확인
 
 ## DB·SQL
@@ -138,7 +141,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [Remote Control로 휴대폰에서 이어 쓰기](Claude Code/Remote Control로 휴대폰에서 이어 쓰기.md) — 동작 구조, 켜는 방법, 끊기는 조건, 다른 기기에 세션 제목이 보이는 이유
 - [하네스 엔지니어링 개념](Claude Code/하네스 엔지니어링 개념.md) — 모델을 뺀 나머지 전부, 에이전트 루프·도구·컨텍스트·메모리·가드레일·피드백 루프, 지침 파일과 스킬 나누기, 사용자 규칙과 AI 관리 문서 분리·변경 감지, 승인 후 동기화, 규칙 충돌 검사
 - [지침과 지식 노트를 로딩 시점에 맞게 배치하기](Claude Code/지침과 지식 노트를 로딩 시점에 맞게 배치하기.md) — 기능별 로딩 시점, rules의 paths 지정 노트, 남길 것과 뺄 것, 로드 확인 방법, CLAUDE.md·AGENTS.md에 디렉터리 구조·일반론을 넣지 않는 기준("지우면 실수하는가"), 진행 기록 대신 남은 일·결정·함정만, 늘어난 지침 분량 재고 줄이기(작업 종류별 합계, 조건부 절 분리, 전용 내용 이동, 중복·충돌 정리)
-- [권한 규칙으로 특정 명령만 자동 허용하기](Claude Code/권한 규칙으로 특정 명령만 자동 허용하기.md) — ask가 allow보다 우선, 입력 검사 래퍼만 allow, 자동 허용을 거둘 때의 함정, 지침 파일 보호의 빈틈, 자동 모드에서도 ask가 묻는 이유, 파일 이름 포함 ask를 쓰기 형태로 좁히기, 끝의 *가 실행 인자·POST까지 통과시키는 문제, 헤드리스 실행은 묻지 않고 거절(훅 allow로 못 넘음), 앱으로 넘긴 세션은 앱 권한 모드, 도구 폴더 settings.local.json
+- [권한 규칙으로 특정 명령만 자동 허용하기](Claude Code/권한 규칙으로 특정 명령만 자동 허용하기.md) — ask가 allow보다 우선, 입력 검사 래퍼만 allow, 자동 허용을 거둘 때의 함정, 지침 파일 보호의 빈틈, 자동 모드에서도 ask가 묻는 이유, 파일 이름 포함 ask를 쓰기 형태로 좁히기, 끝의 *가 실행 인자·POST까지 통과시키는 문제, 헤드리스 실행은 묻지 않고 거절(훅 allow로 못 넘음)·--permission-prompt-tool로 바깥 화면 승인, 앱으로 넘긴 세션은 앱 권한 모드, 도구 폴더 settings.local.json
 - [Claude 구독과 API 요금 구분과 사용량 확인](Claude Code/Claude 구독과 API 요금 구분과 사용량 확인.md) — 구독·API 결제 분리, API 키 환경 변수·추가 사용량으로 생기는 과금, 확인 화면표, /cost·/usage와 로컬 집계는 추정치, 키 존재만 보는 스크립트
 - [MCP 서버 도입 판단과 Serena(jdtls)](Claude Code/MCP 서버 도입 판단과 Serena(jdtls).md) — MCP 장점, 망 분리 환경에서 안 맞는 이유, 로컬 DB 읽기 전용 조건, jdtls·Serena와 grep 비교
 - [훅(hook) 작성 요령](Claude Code/훅(hook) 작성 요령.md) — 빠르게 끝내는 방법, 훅 출력이 컨텍스트로 들어가는 점, SubagentStart/Stop과 Stop 훅에 끊기는 백그라운드 서브에이전트, PowerShell 5.1 입력 인코딩(CP949)으로 JSON 해석 실패, 도구 호출마다 도는 훅의 비용 줄이기(동기 훅 하나·백그라운드 기록·작은 상태 파일)
@@ -148,11 +151,11 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [커밋 메시지 Co-Authored-By 줄 끄기(attribution 설정)](Claude Code/커밋 메시지 Co-Authored-By 줄 끄기(attribution 설정).md) — settings.json attribution 항목, 적용 범위, push 전 커밋 메시지에서 줄 빼기와 diff 확인
 - [Claude Code 세션에서 Codex CLI로 교차 리뷰하기](Claude Code/Claude Code 세션에서 Codex CLI로 교차 리뷰하기.md) — 바깥 스크립트 방식의 문제(훅·비밀 diff·read-only 한계), 세션 안 스킬 절차와 판정표, 고른 diff만 보내기, 과정 보이게 하기, Windows 실행 정책·샌드박스 전역 설치 함정
 - [한 계정으로 여러 PC에서 Claude Code 쓰기](Claude Code/한 계정으로 여러 PC에서 Claude Code 쓰기.md) — PC별 인증, 공유 사용량 한도, PC마다 따로인 기록·설정, 약관
-- [Claude 데스크톱 앱 메모리 사용량과 세션 보관](Claude Code/Claude 데스크톱 앱 메모리 사용량과 세션 보관.md) — 세션 프로세스·렌더러·터미널 탭별 크기, 보관이 하는 일(탭 속 서버도 종료), 오래된 세션은 메모리 무관, 쉬는 세션 프로세스와 Remote Control, 안 쓴 세션 자동 보관, 줄이는 순서
+- [Claude 데스크톱 앱 메모리 사용량과 세션 보관](Claude Code/Claude 데스크톱 앱 메모리 사용량과 세션 보관.md) — 세션 프로세스·렌더러·터미널 탭별 크기, 보관이 하는 일(탭 속 서버도 종료), 오래된 세션은 메모리 무관, 쉬는 세션 프로세스와 Remote Control, 안 쓴 세션 자동 보관, 코드 모드 세션의 보관 도구 거부·부모 세션 보관 주의, 줄이는 순서
 - [git worktree로 Claude Code 세션 나눠 쓰기](Claude Code/git worktree로 Claude Code 세션 나눠 쓰기.md) — 트리 세션이 받는 지침·메모리·훅, 무시 파일 복사, 폴더별 신뢰, 병렬 수 정하기, 지우기 전 확인과 ref 보관, 트리끼리 공유되는 것과 겹치는 수정 원칙, merge-tree로 미리 충돌 보기, 자리 모자랄 때 트리만 지우고 브랜치 남기기
 - [팀 지침 배포본 설치 때 기존 설정과의 충돌 처리](Claude Code/팀 지침 배포본 설치 때 기존 설정과의 충돌 처리.md) — 배포본에서 뺄 개인 환경 내용, 파일 종류별 덮어쓰기·합치기·보존, deny→ask→allow 우선, 설치/업데이트 판정·후보 많을 때·추적 중 파일 git rm --cached 주의, 빈·기존 파일 시험 저장소로 시험
 - [Claude in Chrome 확장 설치와 쓰는 법](Claude Code/Claude in Chrome 확장 설치와 쓰는 법.md) — 설치·로그인은 사용자가 직접, 세션 연결 확인과 전용 탭 그룹, 채팅에서 시키기와 옆 패널의 차이, 사용자 로그인 상태 재사용, 하지 않는 것
-- [Claude Code 코드 모드(Code Mode) 켜기와 제약](Claude Code/Claude Code 코드 모드(Code Mode) 켜기와 제약.md) — 도구 호출을 JS로 묶는 실험 기능, CLI 전용(앱·IDE 불가), 환경변수·settings.json env, isn't available 원인(로그인 만료), auto 모드가 코드를 실행 전 1회만 검사, 함께 꺼지는 기능, 세션 이동 제약, 토큰이 줄어드는 경우와 아닌 경우
+- [Claude Code 코드 모드(Code Mode) 켜기와 제약](Claude Code/Claude Code 코드 모드(Code Mode) 켜기와 제약.md) — 도구 호출을 JS로 묶는 실험 기능, CLI 전용(앱·IDE 불가), 환경변수·settings.json env, isn't available 원인(로그인 만료), auto 모드가 코드를 실행 전 1회만 검사, 대화 중엔 못 끄고 새 세션부터, 함께 꺼지는 기능, 세션 이동 제약, 토큰이 줄어드는 경우와 아닌 경우
 - [Claude Code 사고 예산 키워드(ultrathink·think)](Claude Code/Claude Code 사고 예산 키워드(ultrathink·think).md) — 메시지에 넣는 키워드(슬래시 아님), think~ultrathink 단계, 그 메시지 한 번만 적용, effort 설정·멀티 에이전트와 차이, 쓸 때와 안 쓸 때
 - [긴 세션·서브에이전트의 토큰 사용과 세션 나누기](Claude Code/긴 세션·서브에이전트의 토큰 사용과 세션 나누기.md) — 호출마다 대화 전체가 다시 실리는 구조와 실측 규모, 월별 사용량 증가를 호출 수·컨텍스트 구간·작업 단계로 나눠 원인 찾기(세션 기록 집계 스크립트), 인계 노트로 세션 나누기, 서브에이전트 범위·상한·가벼운 모델, 큰 출력은 파일로, 서브에이전트는 부모의 옛 지침을 받음
 - [반복 검증 단계를 스크립트·훅으로 옮기기와 서브에이전트 쓸 곳](Claude Code/반복 검증 단계를 스크립트·훅으로 옮기기와 서브에이전트 쓸 곳.md) — 결정론적 단계를 한 방 실행기로(판정 몇 줄·종료 코드 3종), PostToolUse 표시+Stop 훅 한 번만 막기와 빈틈, 검토형은 맞고 원인 분석은 안 맞는 서브에이전트, 지시문 상한 문장이 maxTurns를 이기는 문제, 호출 경로 추출 프로그램, JSON 케이스 재현 틀
