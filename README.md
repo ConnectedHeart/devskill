@@ -126,7 +126,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 ## Windows·자동화
 - [작업 스케줄러로 스크립트 자동 실행](Windows·자동화/작업 스케줄러로 스크립트 자동 실행.md) — UAC 없이 관리자 스크립트 실행, idle 감지, 창 없는 실행, 작업 잠시 끄기·다시 켜기
 - [예약 재시작과 전원 설정](Windows·자동화/예약 재시작과 전원 설정.md) — shutdown /g와 ARSO, 절전 방지 powercfg
-- [PowerShell과 Git Bash 사용 시 주의점](Windows·자동화/PowerShell과 Git Bash 사용 시 주의점.md) — curl 별칭, CRLF 변환, 스크립트 인코딩, 1건 배열, 실행 정책 Process 범위, 사용자 환경 변수 상속, 함수·별칭 충돌, properties \u 이스케이프, 폴더 이동 막힘
+- [PowerShell과 Git Bash 사용 시 주의점](Windows·자동화/PowerShell과 Git Bash 사용 시 주의점.md) — curl 별칭, CRLF 변환, 스크립트 인코딩, 1건 배열, 안쪽 스크립트 exit 코드가 바깥 powershell 프로세스로 안 넘어옴(exit $LASTEXITCODE), 실행 정책 Process 범위, 사용자 환경 변수 상속, 함수·별칭 충돌, properties \u 이스케이프, 폴더 이동 막힘
 - [PowerShell 기초 문법(Java 개발자용)](Windows·자동화/PowerShell 기초 문법(Java 개발자용).md) — 변수 스코프, 단어 연산자, @ 기호, 객체 파이프, cmdlet 호출, 경로 명령, 리스닝 포트와 프로세스 보기 파이프라인 예
 - [PowerShell GUI 도구에서 외부 프로세스 출력 실시간 표시](Windows·자동화/PowerShell GUI 도구에서 외부 프로세스 출력 실시간 표시.md) — 창 없는 실행과 출력 리다이렉트, DoEvents, 프로세스 트리 종료, exe로 감싸도 소스가 보이는 이유
 - [HTML 파일을 작업 표시줄에 앱처럼 고정하기](Windows·자동화/HTML 파일을 작업 표시줄에 앱처럼 고정하기.md) — chrome --app 바로가기, PowerShell로 .lnk·아이콘 지정, 고정은 수동, 아이콘 캐시
@@ -149,7 +149,7 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [로컬 환경 전환 불가 메시지](Claude Code/로컬 환경 전환 불가 메시지.md) — 메시지가 나오는 경우, + 버튼 세션은 실제로 로컬 실행, 재시작·폴더 재지정·정책 확인 순서
 - [Agent Skills SKILL.md 위치(Claude Code와 Codex)](Claude Code/Agent Skills SKILL.md 위치(Claude Code와 Codex).md) — SKILL.md 표준, .claude/skills와 .agents/skills 차이, AGENTS.md에 핵심 규칙 두기, 규칙·절차 분리 기준, CLAUDE.md import, 폴더 링크, Codex에 빠지는 것(경로별 노트·훅·읽기 차단)과 전역 지침·신뢰 경로·info/exclude, codex.cmd
 - [커밋 메시지 Co-Authored-By 줄 끄기(attribution 설정)](Claude Code/커밋 메시지 Co-Authored-By 줄 끄기(attribution 설정).md) — settings.json attribution 항목, 적용 범위, push 전 커밋 메시지에서 줄 빼기와 diff 확인
-- [Claude Code 세션에서 Codex CLI로 교차 리뷰하기](Claude Code/Claude Code 세션에서 Codex CLI로 교차 리뷰하기.md) — 바깥 스크립트 방식의 문제(훅·비밀 diff·read-only 한계), 세션 안 스킬 절차와 판정표, 고른 diff만 보내기, 과정 보이게 하기, Windows 실행 정책·샌드박스 전역 설치 함정
+- [Claude Code 세션에서 Codex CLI로 교차 리뷰하기](Claude Code/Claude Code 세션에서 Codex CLI로 교차 리뷰하기.md) — 바깥 스크립트 방식의 문제(훅·비밀 diff·read-only 한계), 세션 안 스킬 절차와 판정표, 고른 diff만 보내기, "PASS까지" 반복이 끝나지 않는 이유와 일반 흐름 밖 지적을 거르는 반영 기준, 결과 없이 사라진 리뷰 창 판정, 과정 보이게 하기, Windows 실행 정책·샌드박스 전역 설치 함정
 - [한 계정으로 여러 PC에서 Claude Code 쓰기](Claude Code/한 계정으로 여러 PC에서 Claude Code 쓰기.md) — PC별 인증, 공유 사용량 한도, PC마다 따로인 기록·설정, 약관
 - [Claude 데스크톱 앱 메모리 사용량과 세션 보관](Claude Code/Claude 데스크톱 앱 메모리 사용량과 세션 보관.md) — 세션 프로세스·렌더러·터미널 탭별 크기, 보관이 하는 일(탭 속 서버도 종료), 오래된 세션은 메모리 무관, 쉬는 세션 프로세스와 Remote Control, 안 쓴 세션 자동 보관, 코드 모드 세션의 보관 도구 거부·부모 세션 보관 주의, 줄이는 순서
 - [git worktree로 Claude Code 세션 나눠 쓰기](Claude Code/git worktree로 Claude Code 세션 나눠 쓰기.md) — 트리 세션이 받는 지침·메모리·훅, 무시 파일 복사, 폴더별 신뢰, 병렬 수 정하기, 지우기 전 확인과 ref 보관, 트리끼리 공유되는 것과 겹치는 수정 원칙, merge-tree로 미리 충돌 보기, 자리 모자랄 때 트리만 지우고 브랜치 남기기
@@ -180,14 +180,12 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [docker exec 창을 닫아도 컨테이너 안 프로세스가 남는 이유](기타/docker exec 창을 닫아도 컨테이너 안 프로세스가 남는 이유.md) — -t 가상 터미널과 containerd-shim, 신호가 전달되지 않는 구조, -i와 EOF 감시로 tail 정리, ServerAliveInterval
 - [여러 컨테이너가 올라간 리눅스 VM 재부팅 절차](기타/여러 컨테이너가 올라간 리눅스 VM 재부팅 절차.md) — 상태 기록·autoremove·restart 정책·docker enabled, DB 먼저 정상 종료, 재부팅 뒤 컨테이너 IP 재배정과 /etc/hosts 초기화, Oracle 프로세스는 comm으로 찾기(args는 xe_pmon), systemd 컨테이너 강제 종료, 오래된 VM 부팅 지연과 Hyper-V 콘솔 확인
 - [브라우저 마이크 녹음 기능을 붙일 때 확인할 것](기타/브라우저 마이크 녹음 기능을 붙일 때 확인할 것.md) — https 보안 컨텍스트, 앱 웹뷰 권한, 화면 이탈 시 마이크 해제, 다단 WebSocket 중계와 단기 티켓, 프록시 Upgrade·고정 세션
-- [HTML select 펼친 목록에 CSS가 안 먹는 이유](기타/HTML select 펼친 목록에 CSS가 안 먹는 이유.md) — 네이티브 옵션 목록, jQuery Mobile 자체 목록, 둥근 팝업에서 글자 잘림
 - [시간대 오프셋 형식 불일치로 생기는 기간 판정 오류](기타/시간대 오프셋 형식 불일치로 생기는 기간 판정 오류.md) — 형식이 다르면 조용히 UTC 반환, 시차만큼 기간 밖 판정, 정규화와 대조 테스트, 같은 함수의 다른 호출 경로 점검, 404·403으로 나타나는 경우
 - [Chrome unload 이벤트 폐지와 Permissions policy 경고](기타/Chrome unload 이벤트 폐지와 Permissions policy 경고.md) — 경고의 의미, 라이브러리 출처 찾기, pagehide·visibilitychange·sendBeacon 대체
 - [audio 태그로 mp4 재생과 MIME 타입](기타/audio 태그로 mp4 재생과 MIME 타입.md) — audio/mp4 값, 206 응답, 코덱별 재생 차이, 허용 목록 한 곳 관리, 전사 서버 지원·용량
 - [외부 API가 빈 응답을 줄 때 원인 가르기](기타/외부 API가 빈 응답을 줄 때 원인 가르기.md) — 공통 실패 안내의 원인 분리, 테스트 요청의 실제 재현 여부, 응답 시간 단서, 입력 조합 표, 화면 값과 저장 값 차이
-- [끼워 넣은 span이 주변 글꼴을 따르지 않는 이유](기타/끼워 넣은 span이 주변 글꼴을 따르지 않는 이유.md) — 태그 전역 CSS가 상속을 막는 원리, 표시 클래스에만 inherit
 - [화면 안내 메시지 설계(토스트와 알림창, 중복 알림)](기타/화면 안내 메시지 설계(토스트와 알림창, 중복 알림).md) — 성공은 토스트·실패는 알림창, 하위 함수는 결과만 반환, 결과 확인 후 상태 변경, 일괄 처리 안내
-- [window.open 창 이름 재사용과 opener](기타/window.open 창 이름 재사용과 opener.md) — 같은 이름 창 재로드로 입력 내용 소실, 고정 이름 보조 창의 opener, 새 탭·위젯 창의 opener 없음과 postMessage 열기 요청, 비동기 뒤 팝업 차단과 빈 창 먼저 열기, noopener가 null을 돌려줘 차단 판정 불가, 새 창 안 rel=noreferrer 링크로 Referer 빼기, 허용 출처 판정과 origin "null", window.open 재정의가 about:blank를 404로 만드는 문제
+- [window.open 창 이름 재사용과 opener](기타/window.open 창 이름 재사용과 opener.md) — 같은 이름 창 재로드로 입력 내용 소실, 고정 이름 보조 창의 opener, 새 탭·위젯 창의 opener 없음과 postMessage 열기 요청, 비동기 뒤 팝업 차단과 빈 창 먼저 열기, 이름 붙은 target으로 링크를 한 창에 모을 때 rel=noopener가 매번 새 창을 띄우는 이유, noopener가 null을 돌려줘 차단 판정 불가, 새 창 안 rel=noreferrer 링크로 Referer 빼기, 허용 출처 판정과 origin "null", window.open 재정의가 about:blank를 404로 만드는 문제
 - [목록과 건수를 따로 요청할 때 응답 순서 버그](기타/목록과 건수를 따로 요청할 때 응답 순서 버그.md) — 순서가 뒤집히는 이유, 페이지 번호 소실·이전 건수 사용·재사용 파라미터에 남은 플래그, readyState 확인, route 지연으로 재현
 - [jQuery Mobile 화면에서 무거운 라이브러리 지연 로드](기타/jQuery Mobile 화면에서 무거운 라이브러리 지연 로드.md) — AJAX 이동이 head를 버리는 점, 활성 페이지 범위 선택자, 안 쓰는 의존 파일 찾기, 1회 로드·진행 중 공유·script 태그 방식(CSP)·타임아웃, 나간 뒤 그리지 않기
 - [개발자 도구로 iframe 화면 이동 시간 재기](기타/개발자 도구로 iframe 화면 이동 시간 재기.md) — Finish가 안 나오는 이유, End Time 정렬·Performance 스크린샷과 설정·읽는 법, 프레임 넘는 콘솔 스니펫, 일반 사용자용 측정 북마클릿(요청 추적·DOM 정지·주기 조회 제외), 측정 도구 타당성 교차 검증, Playwright, access log %D
@@ -195,7 +193,6 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [Redmine REST API로 일감 추출·검색·일괄 변경](기타/Redmine REST API로 일감 추출·검색·일괄 변경.md) — 상세·첨부 받기, 화면 필터 그대로 쓰는 검색과 100건 한도, 워크플로 무시·422와 재조회 확인, seen 값을 넣은 오프라인 변경 요청 파일, 다른 Redmine 복제의 한계와 단방향 동기화 규칙, 이름 맞추기·신규→모든 상태 워크플로, 권한 없으면 일반 댓글로 올라가는 비공개 댓글, 프로젝트 설정 API 가능 범위와 반자동 생성
 - [정적 HTML에서 로컬 폴더 읽기(File System Access API)](기타/정적 HTML에서 로컬 폴더 읽기(File System Access API).md) — file:// 페이지의 한계, showDirectoryPicker 재귀 읽기, 핸들 IndexedDB 저장과 다시 허용, webkitdirectory 대체, 최신본만 남기기·새 항목 표시
 - [달력 화면의 중복 동기 요청 없애기와 받은 응답 재사용](기타/달력 화면의 중복 동기 요청 없애기와 받은 응답 재사용.md) — 인자 대신 DOM에서 기간을 읽어 생기는 같은 요청 2회, 첫 응답으로 바로 그리기, 같은 달 클릭은 요청 0회, 지연 콜백이 다른 화면을 읽는 버그
-- [가로 메뉴 넘침 처리(폭을 재서 검색창 줄이고 메뉴 숨기기)](기타/가로 메뉴 넘침 처리(폭을 재서 검색창 줄이고 메뉴 숨기기).md) — absolute 입력창 겹침 원인, 넘친 메뉴가 표시 없이 사라지는 문제, 드래그 패널에서 미디어쿼리 대신 실측, 축소→숨김→… 단계, 여백 포함 측정, ResizeObserver·rAF, 오른쪽 아이콘을 요소째 "…" 목록으로 옮기기·항상 남길 아이콘·두 맞추기 코드 충돌
 - [MIDI 악보와 음원 재생을 맞춰 현재 음표 표시하기](기타/MIDI 악보와 음원 재생을 맞춰 현재 음표 표시하기.md) — mp3 자동 채보가 어려운 이유, tick→초 시각표, 카운트인과 피치 비교로 시작 오프셋 맞추기, 템포 흔들리는 녹음 한계, 재생 마디 기준 페이지 넘김, 반주+녹음 지연 보정
 - [정적 웹앱을 GitHub Pages PWA로 배포하고 홈 화면에 추가하기](기타/정적 웹앱을 GitHub Pages PWA로 배포하고 홈 화면에 추가하기.md) — Pages 무료 한도·약관, manifest·서비스 워커 오프라인, iOS 홈 화면 앱 저장소 분리, 웹뷰 APK와 한글 경로 Gradle 실패·JDK 17, APK 재배포 없는 웹뷰 앱 자동 갱신, 설정 닫을 때 한 번 다시 그리기·인앱 브라우저 높이·가로 끌기, 스토어 비용
 - [프레임 화면 로딩 순서와 동기 XHR(onload 대신 DOMContentLoaded)](기타/프레임 화면 로딩 순서와 동기 XHR(onload 대신 DOMContentLoaded).md) — 앞 단계가 끝나야 시작하는 순서, 목록 조회를 문서 준비 시점에, 같은 출처 프레임의 메인 스레드 공유, 공용 트리 동기 확인을 일괄 결과로 대신하기, 프레임 미리 띄우기 위험, access log %t는 응답 끝난 시각
@@ -211,10 +208,19 @@ Claude와 작업하면서 알게 된 기술 지식을 분류별·주제별로 �
 - [웹 한글 편집기에 HTML 삽입 시 태그별 글꼴 적용](기타/웹 한글 편집기에 HTML 삽입 시 태그별 글꼴 적용.md) — p·div·span만 글꼴 반영, li·td·th·h·pre 안 글자는 굴림, span·p로 감싸 정규화, 본문 글꼴은 처음 글자에서 읽기, Ctrl+V 표 붙여넣기를 편집기 틀 paste 이벤트로 먼저 받아 폭 정리·가로채는 범위, 외부 HTML 삽입 때 살균·그림 자리 표시 후 따로 넣기(속도)·평문 \r·같은 출처 전제
 - [여러 비동기 응답을 모아 한 번 보내기와 화면 이탈·bfcache 처리](기타/여러 비동기 응답을 모아 한 번 보내기와 화면 이탈·bfcache 처리.md) — 영역별 완료 후 1회 전송, 조회 시작 기준 상한 타이머, 회차 번호로 늦은 응답 제외, beforeunload·pagehide 차단, pageshow persisted 복원, 행마다 값 초기화
 - [리눅스 셸 자동 로그아웃(TMOUT) 끄기](기타/리눅스 셸 자동 로그아웃(TMOUT) 끄기.md) — 세션·계정별 적용, readonly로 잠긴 경우, SSH·방화벽 유휴 제한과 keepalive
-- [좌우 분할 목록·미리보기 레이아웃의 폭 계산 버그](기타/좌우 분할 목록·미리보기 레이아웃의 폭 계산 버그.md) — 프레임 폭 기준 0px 숨김, px 고정 폭과 스크롤바로 아랫줄 밀림, 따로 반올림한 폭의 빈 공간, 높이 여분 스크롤, catch가 삼킨 오타·빈 목록, 좁아져도 최소 폭 기준 유지와 가로 스크롤(body overflow·부모 min-width·드래그 막대), 측정 스니펫
 - [정적 JS 파일 속 JSP 태그와 IE 전용 오류 속성(e.description)](기타/정적 JS 파일 속 JSP 태그와 IE 전용 오류 속성(e.description).md) — .js에서는 서버 태그가 치환되지 않음, 모든 언어 파일의 JS 변수로 교체, alert(e.description)이 "undefined"만 띄우는 이유, 조건부로 그린 요소를 무조건 만지는 onload, 결과값을 안 보는 확인 창 콜백, 쿼리 붙은 GET 가로채기
 - [응답 시작이 늦은 다운로드와 호출 쪽 제한 시간](기타/응답 시작이 늦은 다운로드와 호출 쪽 제한 시간.md) — 오류 뒤에 파일이 저장되는 이유, 먼저 답하고 계속 받기, 재클릭·동시 요청과 사본 이름, 늦은 실패 안내
 - [async 외부 스크립트가 창 load를 붙잡는 문제와 load 뒤 지연 삽입](기타/async 외부 스크립트가 창 load를 붙잡는 문제와 load 뒤 지연 삽입.md) — async도 load 이벤트는 미룸, 방화벽 DROP·REJECT 지연 차이, 대기열 스텁, load 뒤 script 요소 추가, 새로고침·bfcache에서 쌓이지 않는 이유
 - [탭 전환 중 늦게 온 응답이 새 화면을 덮어쓰는 문제(화면 번호 검사)](기타/탭 전환 중 늦게 온 응답이 새 화면을 덮어쓰는 문제(화면 번호 검사).md) — 늦은 응답의 본문 덮어쓰기, 아무도 끄지 않는 새로 고침 타이머, 사용자 동작까지 막는 바쁨 플래그, 라우팅 세대 번호 검사, 연타 재현법
-- [드래그 경계 막대가 옆 영역에 가려 잡히지 않는 문제와 고정 높이 헤더의 줄바꿈 잘림](기타/드래그 경계 막대가 옆 영역에 가려 잡히지 않는 문제와 고정 높이 헤더의 줄바꿈 잘림.md) — ::before로 넓힌 잡는 영역이 옆 패널 위치 지정 요소에 가려짐, z-index와 새 쌓임 맥락으로 가두기, 옆 패널 폭 상한, float 묶음이 둘째 줄로 떨어져 잘림, 헤더 폭 기준 단계 축소
 - [AI 오케스트레이션과 LangGraph(쿠버네티스와의 차이·잘 쓰는 법)](기타/AI 오케스트레이션과 LangGraph(쿠버네티스와의 차이·잘 쓰는 법).md) — 오케스트레이터·워커와 4가지 패턴, 애플리케이션 층과 인프라 층, 워크플로 우선·상태·체크포인트·interrupt·상한·평가, CLI와 GUI 나눠 쓰기, 개발 보조용으로 과한 경우
+- [여러 모니터에서 window.open 창을 지금 모니터 가운데에 띄우기](기타/여러 모니터에서 window.open 창을 지금 모니터 가운데에 띄우기.md) — availWidth만 쓰면 주 모니터 기준이 되는 이유, availLeft·availTop 더하기, 계산 크기와 실제 창 크기 한 함수로, 특성 문자열을 4번째 인자로 넘겨 무시되는 실수, 보조 모니터 흉내 시험
+
+### 화면 배치
+- [HTML select 펼친 목록에 CSS가 안 먹는 이유](기타/화면 배치/HTML select 펼친 목록에 CSS가 안 먹는 이유.md) — 네이티브 옵션 목록, jQuery Mobile 자체 목록, 둥근 팝업에서 글자 잘림
+- [끼워 넣은 span이 주변 글꼴을 따르지 않는 이유](기타/화면 배치/끼워 넣은 span이 주변 글꼴을 따르지 않는 이유.md) — 태그 전역 CSS가 상속을 막는 원리, 표시 클래스에만 inherit
+- [가로 메뉴 넘침 처리(폭을 재서 검색창 줄이고 메뉴 숨기기)](기타/화면 배치/가로 메뉴 넘침 처리(폭을 재서 검색창 줄이고 메뉴 숨기기).md) — absolute 입력창 겹침 원인, 넘친 메뉴가 표시 없이 사라지는 문제, 드래그 패널에서 미디어쿼리 대신 실측, 축소→숨김→… 단계, 여백 포함 측정, ResizeObserver·rAF, 오른쪽 아이콘을 요소째 "…" 목록으로 옮기기·항상 남길 아이콘·두 맞추기 코드 충돌, flex 탭 줄에서 한글 탭이 한 글자씩 세로로 쌓이는 이유(flex-shrink·min-content)와 가로 슬라이드 탭
+- [좌우 분할 목록·미리보기 레이아웃의 폭 계산 버그](기타/화면 배치/좌우 분할 목록·미리보기 레이아웃의 폭 계산 버그.md) — 프레임 폭 기준 0px 숨김, px 고정 폭과 스크롤바로 아랫줄 밀림, 따로 반올림한 폭의 빈 공간, 높이 여분 스크롤, catch가 삼킨 오타·빈 목록, 좁아져도 최소 폭 기준 유지와 가로 스크롤(body overflow·부모 min-width·드래그 막대), 측정 스니펫
+- [드래그 경계 막대가 옆 영역에 가려 잡히지 않는 문제와 고정 높이 헤더의 줄바꿈 잘림](기타/화면 배치/드래그 경계 막대가 옆 영역에 가려 잡히지 않는 문제와 고정 높이 헤더의 줄바꿈 잘림.md) — ::before로 넓힌 잡는 영역이 옆 패널 위치 지정 요소에 가려짐, z-index와 새 쌓임 맥락으로 가두기, 옆 패널 폭 상한, float 묶음이 둘째 줄로 떨어져 잘림, 헤더 폭 기준 단계 축소
+- [인쇄할 때 열마다 쌓은 표가 쪽 경계에서 어긋나는 문제(break-inside)](기타/화면 배치/인쇄할 때 열마다 쌓은 표가 쪽 경계에서 어긋나는 문제(break-inside).md) — 열마다 작은 표를 쌓은 격자의 쪽 분할 차이, 내용 든 칸만 통째로 넘어가 줄 밀림, 확대 캡처로 용지·여백 조합 확인, break-inside avoid와 1쪽 끝 빈 공간
+- [컨테이너 쿼리로 좁은 위젯 배치 바꾸기와 Chart.js 범례 옮기기](기타/화면 배치/컨테이너 쿼리로 좁은 위젯 배치 바꾸기와 Chart.js 범례 옮기기.md) — 창 폭이 아닌 위젯 폭으로 판단, container-type과 @container, 옛 브라우저는 원래 모양, 공유 옵션 객체 복사, 그래프 폭에 따라 범례 위·축 글자 줄이기·onResize, 서버 없이 폭별 측정
+- [드래그 정렬 라이브러리가 터치 스크롤을 막는 문제(touch-action)](기타/화면 배치/드래그 정렬 라이브러리가 터치 스크롤을 막는 문제(touch-action).md) — 손잡이를 못 찾으면 항목 전체가 손잡이, 빈 틀 먼저 그린 뒤 격자 생성 타이밍, 기본 touch-action none, 항목은 auto·손잡이만 none

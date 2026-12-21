@@ -1,6 +1,6 @@
 # PowerShell과 Git Bash 사용 시 주의점
 
-> 분류: Windows·자동화 · 최근 갱신: 2026-10-27
+> 분류: Windows·자동화 · 최근 갱신: 2026-12-17
 
 ## 한 줄 요약
 Windows에서 스크립트를 짤 때 자주 걸리는 것들 — `curl` 별칭, 줄 끝(CRLF) 변환, 스크립트 파일 인코딩, 결과가 하나일 때의 배열 처리.
@@ -30,6 +30,7 @@ Windows에서 스크립트를 짤 때 자주 걸리는 것들 — `curl` 별칭,
 - 네이티브 명령의 성공 여부는 `$?`보다 `$LASTEXITCODE`로 판단한다.
 - 5.1에서 네이티브 명령에 `2>&1`을 붙이면 stderr 줄이 오류 객체로 감싸져 명령이 성공해도 실패처럼 보인다.
 - 5.1에는 `&&`, `||`가 없다. `A; if ($?) { B }` 형태로 쓴다.
+- **안쪽 스크립트의 종료 코드가 바깥으로 안 넘어온다**: 다른 프로그램(node 등)이 `powershell -Command "& 'wrapper.ps1' ..."`로 스크립트를 부르면, 스크립트가 `exit 13`으로 끝나도 바깥 powershell 프로세스는 0(성공) 또는 1(실패)로만 끝날 수 있다. 호출한 쪽이 13 같은 코드별 처리(예: "원격이 바뀌어 거부됨이면 기록을 맞춘다")를 하고 있으면 그 분기가 통째로 건너뛰어지고, 엉뚱한 실패 이유가 화면에 나온다. `-Command` 끝에 `; exit $LASTEXITCODE`를 붙이거나 `-File`로 부르고, 안쪽이 출력에 `exit=N`을 찍게 해 호출한 쪽이 그것도 읽게 하면 이중으로 막을 수 있다.
 
 ### 실행 정책과 환경 변수
 - 터미널에서 `.ps1`이 "이 시스템에서 스크립트를 실행할 수 없으므로…"로 막히면 그 창에서만 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force`를 쓴다. 창을 닫으면 원래대로 돌아가고 시스템 설정은 바뀌지 않는다. 일회 실행은 `powershell -ExecutionPolicy Bypass -File x.ps1`도 된다.
@@ -99,6 +100,11 @@ $last = @($items | Sort-Object)[-1]
 # 종료 코드로 판단 (5.1에는 && 가 없다)
 git fetch origin
 if ($LASTEXITCODE -ne 0) { throw "git fetch 실패: $LASTEXITCODE" }
+
+# 안쪽 스크립트의 종료 코드를 바깥 프로세스로 그대로 넘기기
+powershell -NoProfile -Command "& 'C:\tools\wrapper.ps1' -Name job; exit `$LASTEXITCODE"
+#   (node에서 부를 때: spawnSync('powershell', ['-NoProfile','-File', ps1, ...]) 의 status 를 쓰고,
+#    출력의 마지막 'exit=N' 줄도 함께 파싱해 둘이 다르면 출력 쪽을 믿는다)
 
 # stderr 를 따로 파일로 받기 (2>&1 대신)
 $p = Start-Process git -ArgumentList 'status','--short' -NoNewWindow -Wait -PassThru `
