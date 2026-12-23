@@ -1,6 +1,6 @@
 # Node.js 단일 스레드 로컬 서버가 git 호출·무거운 집계로 멈출 때
 
-> 분류: 기타 · 최근 갱신: 2026-12-21
+> 분류: 기타 · 최근 갱신: 2026-12-22
 
 ## 한 줄 요약
 요청을 한 번에 하나씩 처리하는 Node 서버에서 항목마다 git 같은 자식 프로세스를 동기로 띄우거나 쓰지 않는 집계를 주기적으로 돌리면, 상관없는 요청(없는 주소까지)도 수 초씩 밀린다. 저장소당 한 번 호출·결과 기억·요청 합치기·필요한 것만 계산으로 푼다.
@@ -19,6 +19,11 @@
   4. 짧은 TTL 기억: 브랜치 목록처럼 자주 안 바뀌는 것은 1분 기억, 원격 가져오기 뒤 즉시 비움.
   5. 화면은 먼저 그리고 느린 목록은 도착하면 채운다.
   6. 폴링 API는 필요한 값만 세는 가벼운 경로(`lite` 옵션)를 쓴다.
+  7. 상세 화면의 변경 비교(diff)처럼 무거운 git은 본문 API에서 떼어 별도 요청으로 받고, 비동기로 실행한다. 열려 있는 상세 화면 하나가 5초마다 동기 diff를 돌리면 다른 화면까지 모두 밀린다.
+  8. 오래 걸리는 목록은 마지막 결과를 먼저 돌려주고 뒤에서 갱신한다. 서버를 켠 뒤 첫 계산은 미리 해 둔다.
+- **브랜치 수보다 실행 횟수**: ref 1,000여 개를 `for-each-ref`로 읽는 시간(0.17초)은 `git --version`(0.16초)과 거의 같았다. 줄일 것은 git 실행 횟수다. git 폴더인지는 `.git`이 있는지로 확인하면 git을 띄우지 않아도 된다.
+- **고쳤는데 그대로 느리면** 서버가 옛 코드로 돌고 있는지 본다. 프로세스 시작 시각과 파일 수정 시각을 비교한다.
+- **효과 확인**: 화면 시간과 함께, 빈 요청을 계속 보내 최대 지연을 잰다. 한 사례에서 동기 diff를 떼어 낸 뒤 2.9초에서 0.35초로 줄었다.
 - **줄이지 말아야 할 것**: 파일 상태(stat) 확인 1,500번은 수십 ms라 괜찮다. "최근 파일만 보기"처럼 날짜로 거르면 오래 쉬다 이어 쓴 파일을 놓친다. 크기 비교로 충분하다.
 
 ## 핵심 코드
@@ -55,6 +60,26 @@ for (const f of files) {
   const size = fs.statSync(f).size;
   if (offsets.get(f) === size) continue;      // 안 바뀜: 잠금 없이 통과
   db.exec('BEGIN IMMEDIATE'); /* 다시 확인 후 새 줄만 읽기 */ db.exec('COMMIT');
+}
+```
+
+```javascript
+// 5) 무거운 git은 비동기로, 마지막 결과를 먼저 돌려주고 뒤에서 갱신
+const { execFile } = require('child_process');
+const { promisify } = require('util');
+const run = promisify(execFile);
+const cache = new Map();            // key -> { at, value, pending }
+async function diffStat(dir, ttl = 10000) {
+  const c = cache.get(dir) || {};
+  if (!c.pending && (!c.at || Date.now() - c.at > ttl)) {
+    c.pending = run('git', ['-C', dir, 'diff', '--stat'], { maxBuffer: 1 << 24 })
+      .then(r => { c.value = r.stdout; c.at = Date.now(); return c.value; })
+      .finally(() => { c.pending = null; });
+    cache.set(dir, c);
+  }
+  if (c.value === undefined) return c.pending;       // 첫 요청만 기다린다
+  if (c.pending) c.pending.catch(() => {});          // 뒤에서 갱신, 실패해도 옛 값 유지
+  return c.value;
 }
 ```
 
