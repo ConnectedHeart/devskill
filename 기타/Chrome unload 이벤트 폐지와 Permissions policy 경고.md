@@ -1,6 +1,6 @@
 # Chrome unload 이벤트 폐지와 Permissions policy 경고
 
-> 분류: 기타 · 최근 갱신: 2026-10-27
+> 분류: 기타 · 최근 갱신: 2026-12-23
 
 ## 한 줄 요약
 콘솔의 `[Violation] Permissions policy violation: unload is not allowed in this document.`는 오류가 아니라 경고이며, 스크립트는 계속 돌지만 등록한 `unload` 핸들러는 실행되지 않는다.
@@ -13,6 +13,11 @@
 ### 영향과 대응
 - 다른 기능 오류의 원인이 되는 경우는 드물다. 다만 "창을 닫을 때 자식 팝업 닫기, 잠금 해제, 임시 데이터 정리"를 `unload`에서 하던 화면은 그 정리가 안 될 수 있다.
 - 대체 이벤트: `pagehide`(페이지를 떠날 때), `visibilitychange`(탭이 숨겨질 때 상태 저장). 서버로 마지막 데이터를 보내야 하면 `navigator.sendBeacon`을 쓴다.
+
+### 팝업을 닫아도 부모 목록이 안 바뀌는 증상
+- 팝업이 처리 결과를 부모 창에 알리는 콜백을 `onunload`에서만 부르면, 이 이벤트가 불리지 않는 브라우저에서는 창만 닫히고 부모 목록이 그대로 남는다.
+- 옛 목록에 남은 항목을 다시 처리하면 이미 없어진 ID를 찾다가 서버 오류가 난다. 두 번째 오류만 보면 원인을 서버에서 찾기 쉽다.
+- 창을 닫는 이벤트에 기대지 말고, 처리에 성공한 자리에서 콜백을 직접 부른 뒤 닫는다. 닫힘 이벤트는 예비로만 남기고 한 번만 불리게 막는다(핵심 코드 6).
 
 ## 핵심 코드
 
@@ -72,6 +77,23 @@ getEventListeners(window).unload;
 ```text
 # 응답 헤더: 이 문서와 iframe 에서 unload 를 금지해 폐지 이후 동작을 미리 본다
 Permissions-Policy: unload=()
+```
+
+### 6) 팝업에서 부모 콜백을 직접 부르고 닫기
+```javascript
+var notified = false;
+function notifyParent(evt) {
+  if (notified || (evt && evt.persisted)) return;   // 한 번만, bfcache 진입은 닫힘이 아님
+  notified = true;
+  try {
+    if (window.opener && window.opener.onItemsChanged) window.opener.onItemsChanged();
+  } catch (e) { /* 부모가 이미 닫혔거나 다른 출처 */ }
+}
+function onSaved() {            // 처리에 성공했을 때
+  notifyParent();
+  window.close();
+}
+window.addEventListener("pagehide", notifyParent);  // 사용자가 창을 직접 닫을 때의 예비
 ```
 
 ## 주의할 점
