@@ -1,6 +1,6 @@
 # 여러 문서가 파일 하나를 함께 쓸 때의 저장 구조(불변 행과 ID 참조)
 
-> 분류: DB·SQL · 최근 갱신: 2026-12-23
+> 분류: DB·SQL · 최근 갱신: 2026-12-24
 
 ## 한 줄 요약
 문서가 복사되어도 파일은 하나만 둘 때, 파일 정보 행을 문서 상태에 따라 옮기면 나중 문서에서 파일이 사라진다. 파일 행은 옮기지도 고치지도 않고, 문서는 파일 ID만 갖게 한다.
@@ -75,7 +75,28 @@ for (String fileId : fileDao.findOldUnreferencedIds(30)) {     // 올린 지 30�
 }
 ```
 
+### 4) 문서를 뒤지지 않고 지우기: 사용 표시
+작성 창을 저장하지 않고 닫을 때 바로 지우고 싶다면, 참조를 세는 대신 "한 번이라도 저장됐는지"만 기록한다. 문서가 많아져도 느려지지 않고, 판단이 틀려도 파일이 남는 쪽으로만 틀린다.
+```sql
+ALTER TABLE file_body ADD COLUMN used_flag CHAR(1) NULL;  -- 올릴 때 'N', 저장되면 'Y'(되돌리지 않음)
+
+-- 문서를 저장하는 트랜잭션 안에서. 0건이면 이미 지워진 파일인지 확인하고 저장을 거부한다
+UPDATE file_body SET used_flag = 'Y' WHERE file_id = ? AND (used_flag IS NULL OR used_flag <> 'Y');
+
+-- 창을 닫을 때. 조건을 DELETE에 넣어 확인과 삭제 사이의 틈을 없앤다. 1건 지워졌을 때만 실제 파일도 지운다
+DELETE FROM file_body WHERE file_id = ? AND uploader_id = ? AND used_flag = 'N';
+```
+```javascript
+// 창이 닫히는 중에는 동기 요청이 막히므로 sendBeacon을 쓴다
+window.addEventListener("pagehide", function () {
+    if (!saved && newFileIds.length) {
+        navigator.sendBeacon("/api/files/discard", new URLSearchParams({ ids: newFileIds.join(",") }));
+    }
+});
+```
+
 ## 주의할 점
+- 사용 표시 방식은 저장됐다가 문서에서 빠진 파일, 브라우저가 강제 종료된 창의 파일을 지우지 못한다. 용량보다 오삭제가 더 큰 문제일 때 고른다. 표시 열을 추가하기 전의 행은 비워 두고 지우지 않는다.
 - 정리 작업의 잠금이 효과가 있으려면, 참조를 저장하는 쪽도 같은 파일 행을 먼저 잠가야 한다. 한쪽만 잠그면 확인과 삭제 사이에 참조가 생길 수 있다.
 - 정리 작업은 마지막에 켠다. 참조를 저장하는 곳이 하나라도 빠져 있으면 쓰고 있는 파일을 지운다. 처음에는 대상만 기록하고 건수와 걸린 시간을 확인한다.
 - 공용 내려받기 주소가 따로 있으면 그쪽에서 이 파일들을 거부해야 한다. 그러지 않으면 교체하거나 취소한 파일도 경로만 알면 받을 수 있다.
