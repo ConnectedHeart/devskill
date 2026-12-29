@@ -1,6 +1,6 @@
 # 화면 제한과 서버 측 접근 확인(IDOR)
 
-> 분류: 인증·보안 · 최근 갱신: 2026-11-03
+> 분류: 인증·보안 · 최근 갱신: 2026-12-28
 
 ## 한 줄 요약
 "이 버튼은 작성 화면에서만 보인다"는 보안이 아니다. 클라이언트가 보낸 ID로 서버가 파일·데이터를 꺼내 주는 API는 서버에서 "요청자가 이 대상을 볼 수 있는가"를 확인해야 한다.
@@ -35,6 +35,11 @@
 - **경로마다 다른 판정 조합**: 같은 문서를 여는 경로(본문 화면 종류별, 부속 탭, 첨부, 외부 API, 모바일)가 각각 다른 함수·스위치·관리자 우회 조건을 쓰면 같은 사람이 경로에 따라 다른 결과를 받는다. 화면을 하나로 합치는 리팩터링에서 각자의 검사를 분기로 그대로 옮기면 이 차이가 굳어진다.
 - **목록과 열기 기준 불일치**: 목록 쿼리 조건과 열기 판정이 다른 스위치를 보면 "목록에는 없는데 열림", "목록에는 있는데 거부"가 생긴다.
 - **관리자 API**: 관리자 화면 진입 때만 역할을 확인하면, 로그인한 일반 사용자가 관리자 AJAX를 직접 불러도 통과한다. IP 대역만 보는 인터셉터는 역할 확인이 아니다.
+- **요청이 보낸 종류 값으로 규칙을 고름**: 종류마다 열람 규칙이 다른데(예: 문의 게시판은 본인 글만) 그 종류를 요청 값(`type`)으로 받으면, 값을 "일반"으로 바꿔 보내 규칙을 건너뛸 수 있다. 상세 조회는 막혀도 목록·검색에서 제목이 샌다. 종류는 서버가 ID로 DB에서 읽는다.
+- **같은 파일에 이르는 두 번째 길**: 원본 문서 경로는 열람 제한 기한까지 보는데, 그 파일을 옮겨 등록한 보관함 경로는 공개 여부만 보는 식이다. 새 저장 위치나 새 탭을 만들 때 원본의 제한 조건도 함께 옮긴다.
+- **거부 응답의 차이**: "없음"과 "권한 없음"을 다르게 답하면 볼 수 없는 대상이 있는지 알아낼 수 있다. 권한을 먼저 확인하고, 존재 여부를 숨겨야 하면 같은 응답을 준다.
+- **여러 단계 권한의 우선순위**: 개인·직위·부서 권한이 섞이면 "하나라도 관리자면 관리자"인 화면과 "개인 권한이 먼저"인 화면이 생기기 쉽다. 좁은 단계부터 보고 처음 나온 단계만 적용하는 식으로 규칙을 정한다. 관리자 여부는 어느 조직의 대상인지와 함께 판정한다.
+- **판정을 합칠 때 캐시**: 알림 대상 계산처럼 수백 명을 한꺼번에 판정하는 곳에는 반복 조회를 줄이는 캐시가 붙어 있을 수 있다. 판정 규칙만 바꾸고 캐시를 빼면 느려지므로 함께 옮기고 다시 잰다.
 - 고치는 방향: 판정 메서드 하나(`canAccess(docId, user, action)`)를 두고 모든 경로가 그것만 쓰게 한다. 사용자 정보는 세션·토큰에서만 얻고, 통과 플래그는 없앤다.
 - 전수조사 요령: 인터셉터(로그인·역할) → 컨트롤러(판정 함수 직접 호출) → 서비스 → 목록 쿼리 조건 순으로 계층을 나눠, URL마다 "어느 계층에서 무엇을 보는지" 표를 만든다. 변경성 API(삭제·저장) 중 검사가 없는 것은 따로 목록으로 뺀다. 코드만 읽은 결과는 실제 재현 전까지 "추정"으로 적는다.
 
@@ -120,7 +125,26 @@ public void download(@RequestParam String itemId, @RequestParam int seq,
 }
 ```
 
-### 5) 다른 사용자로 직접 호출해 확인
+### 5) 목록·검색: 종류는 DB에서 읽고, 권한은 좁은 단계부터
+```java
+public List<Post> search(String boardId, String keyword, LoginUser user) {
+    Board board = boardRepository.findById(boardId);      // 요청의 type 값은 받지 않음
+    if (board == null || !canRead(user, board)) return Collections.emptyList();
+    boolean ownOnly = board.isQuestionType() && !isManager(user, board);
+    return postRepository.search(boardId, keyword, ownOnly ? user.getId() : null);
+}
+
+boolean isManager(LoginUser user, Board board) {
+    if (!board.getCompanyId().equals(user.getCompanyId())) return false;   // 자기 조직만
+    for (Level level : Arrays.asList(Level.USER, Level.POSITION, Level.DEPT)) {
+        List<Role> roles = roleRepository.find(board.getId(), level, user);
+        if (!roles.isEmpty()) return roles.contains(Role.MANAGER);         // 처음 나온 단계만 적용
+    }
+    return false;
+}
+```
+
+### 6) 다른 사용자로 직접 호출해 확인
 ```bash
 # 권한 없는 사용자의 세션 쿠키로 남의 문서 ID를 넣어 호출 → 403(또는 404)이어야 정상
 curl -i -b "<세션 쿠키 이름>=<권한 없는 사용자 세션>" "https://example.com/docs/<남의 문서 ID>/ai-summary"
