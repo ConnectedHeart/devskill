@@ -1,6 +1,6 @@
 # iBATIS SqlMap 사용 시 주의점
 
-> 분류: Java·Spring · 최근 갱신: 2026-11-27
+> 분류: Java·Spring · 최근 갱신: 2026-12-29
 
 ## 한 줄 요약
 iBATIS 2(SqlMap)에서 `resultClass`가 없는 `<select>`는 항상 null을 돌려주고, Map 파라미터의 키는 대소문자를 구분하며, CDATA 안의 주석은 SQL에 그대로 들어간다.
@@ -9,6 +9,11 @@ iBATIS 2(SqlMap)에서 `resultClass`가 없는 `<select>`는 항상 null을 돌�
 ### `resultClass`/`resultMap` 없는 `<select>`는 null
 - `<select id="..." parameterClass="Map">`처럼 결과 매핑이 없으면, `SqlExecutor.handleResults`가 시작 부분에서 결과 매핑이 없는 경우 행 읽기를 통째로 건너뛴다. DB에 값이 있어도 `queryForObject`는 null이다.
 - 오류가 나지 않아서, 받은 값을 화면에서 쓰지 않는 동안은 아무도 모른다. 단일 값 조회에는 `resultClass="String"`(또는 `int`, `java.lang.Integer`)을 꼭 적는다.
+
+### `resultClass` 자동 매핑은 밑줄 이름을 맞춰 주지 않는다
+- `resultClass`에 클래스를 주면 컬럼 이름과 속성 이름이 같을 때만(대소문자는 무시) 값이 들어간다. `USERID` → `userId`는 되지만 `GROUP_ID` → `groupId`는 밑줄 때문에 다른 이름이라 들어가지 않는다.
+- 속성이 `int`면 오류 없이 0으로 남는다. 실제 값이 0인 환경에서는 우연히 맞아 드러나지 않고, 0이 아닌 환경에서만 이후 UPDATE가 0건이 되는 식으로 나타난다. 작업 큐라면 상태도 시도 횟수도 바뀌지 않아 같은 작업을 끝없이 다시 집는다.
+- 해결은 `GROUP_ID AS groupId`처럼 별칭을 주거나 `resultMap`을 쓰는 것이다. 식별자는 `Integer`로 두면 빠졌을 때 null로 드러난다. 시험 데이터는 0이나 1 같은 기본값이 아닌 번호로 만든다.
 
 ### Map 파라미터 키는 대소문자를 구분
 - SQL이 `#ITEMID#`를 쓰는데 Java가 `map.put("itemID", ...)`로 넣으면 값이 null로 바인딩된다. UPDATE라면 0건 갱신, SELECT라면 0건 조회이고 역시 오류는 없다.
@@ -119,6 +124,15 @@ for (int i = 0; i < ids.size(); i += 500) {
     </isNotEqual>
 </select>
 <!-- 방법 B: remapResults 없이 쓰려면 모든 갈래(언어별 CASE 갈래 포함)가 같은 열 이름·개수를 돌려주게 맞춘다 -->
+```
+
+### 7) 밑줄 컬럼은 별칭으로 속성 이름에 맞추기
+```xml
+<select id="findReadyJobs" resultClass="JobVO">
+    SELECT job_id AS jobId, group_id AS groupId, status
+      FROM job_queue
+     WHERE status = 'READY'
+</select>
 ```
 
 ## 주의할 점

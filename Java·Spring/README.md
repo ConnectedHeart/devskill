@@ -10,7 +10,7 @@
 - [코드 점검에서 자주 나오는 결함 패턴](코드 점검에서 자주 나오는 결함 패턴.md) — 순회 중 삭제, 예외 삼킴, 확장자 판별, 프록시를 거치지 않는 내부 호출, 문자열 == 비교, null 확인 순서, 단위 계산 인덱스, 루프 안 파라미터 재대입과 초기값 없는 선언, 래퍼의 인자 전달 누락, 기본값 if 블록에 갇힌 검사(괄호 위치), 검증 뒤 return 누락
 - [RequestBody와 요청 파라미터(getParameterNames)의 차이](RequestBody와 요청 파라미터(getParameterNames)의 차이.md) — JSON 본문과 쿼리스트링·폼의 구분, 엄격한 파라미터 인터셉터, 쿼리스트링 비밀번호 로그
 - [의존성 제거 후 다른 라이브러리 클래스 import로 깨지는 컴파일](의존성 제거 후 다른 라이브러리 클래스 import로 깨지는 컴파일.md) — Tomcat Base64 import, Commons Codec·java.util.Base64로 교체
-- [iBATIS SqlMap 사용 시 주의점](iBATIS SqlMap 사용 시 주의점.md) — resultClass 없는 select는 null, Map 키 대소문자와 DB별 매퍼 한쪽 누락·기계적 대조, 들어올 수 없는 값과 비교해 죽은 isEqual 블록, CDATA 안 주석, isNotEmpty 기본값, IN 절 1000개 분할, 동적 갈래마다 결과 열이 달라 실행 순서에 따라 실패(remapResults·열 맞추기)
+- [iBATIS SqlMap 사용 시 주의점](iBATIS SqlMap 사용 시 주의점.md) — resultClass 없는 select는 null, 밑줄 컬럼이 자동 매핑되지 않아 int가 0으로 남는 문제와 별칭, Map 키 대소문자와 DB별 매퍼 한쪽 누락·기계적 대조, 들어올 수 없는 값과 비교해 죽은 isEqual 블록, CDATA 안 주석, isNotEmpty 기본값, IN 절 1000개 분할, 동적 갈래마다 결과 열이 달라 실행 순서에 따라 실패(remapResults·열 맞추기)
 - [목록 행마다 서비스를 부르는 N+1과 쪽 단위 일괄 조회](목록 행마다 서비스를 부르는 N+1과 쪽 단위 일괄 조회.md) — 행 수에 비례하는 시간으로 알아보기, 트랜잭션 AOP·커넥션 검증 왕복, ID 모아 IN 조회 후 Map, 판정 조건·기본값 유지, 칸마다 같은 설정값 읽기, 트리 노드별 확인 요청을 일괄 요청으로, 일괄 조회가 기대는 인덱스와 패치 누락
 - [JVM 힙 상한(-Xms·-Xmx)과 개발 PC 메모리 부족](JVM 힙 상한(-Xms·-Xmx)과 개발 PC 메모리 부족.md) — 기본 힙 RAM 1/4, GC 폭주 증상, IDE와 WAS 옵션 구분·적용 확인, 합계 계산, 빠른 시작과 커널 가동 시간, Electron 다중 프로세스, Maven surefire forkCount=1C로 테스트 JVM 메모리 부족, 운영 서버에서 Full GC 후 Old 사용량으로 -Xmx 정하기(jcmd GC.run·jstat)와 -Xms 함께 낮추기
 - [요청 중 만든 임시 파일 정리](요청 중 만든 임시 파일 정리.md) — finally에서 삭제, 확장자가 아닌 플래그로 판단, 스케줄러 정리 대상 확인, 동시 요청 파일명
