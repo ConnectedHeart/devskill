@@ -4,6 +4,7 @@
 
 - [LDAP 연결 끊김 원인 구분](LDAP 연결 끊김 원인 구분.md) — 오류 메시지별 의미, TTL 비교로 끊은 주체 찾기, 출발지 IP 등록제 디렉터리와 NAT 후 IP·기존 등록 재사용·이중화 서버
 - [SSH 공개키 인증과 비대화형 실행 옵션](SSH 공개키 인증과 비대화형 실행 옵션.md) — ssh-copy-id와 Windows 대체 명령, BatchMode 등 -o 옵션, 종료 코드 255와 오류 구분
+- [SSH 로컬 포트 포워딩(-L)으로 막힌 포트에 접속하기](SSH 로컬 포트 포워딩(-L)으로 막힌 포트에 접속하기.md) — 22번만 열린 서버의 웹·DB 접속, -L 네 칸의 뜻과 -N·ExitOnForwardFailure, hosts와 터널의 역할 차이, 로컬 포트 고르기, 터널 전용 키 제한
 - [WAF 웹 애플리케이션 방화벽과 오탐 대응](WAF 웹 애플리케이션 방화벽과 오탐 대응.md) — L7 검사와 룰셋, 정상 입력 403 오탐 증상, 서버 로그에 요청이 없으면 의심, 예외 등록·인코딩
 - [HTTP Range 요청과 206 응답(미디어 재생 프록시)](HTTP Range 요청과 206 응답(미디어 재생 프록시).md) — audio 태그의 구간 요청, iOS Safari 206 필수, 2단 프록시에서 상태코드·Content-Range 전달, RestTemplate 대신 직접 스트림 중계, 탭 즉시 재생, 직접 만든 내려받기 컨트롤러에서 재생 위치를 못 옮기는 이유
 - [SSH config Host 별칭과 hosts 파일의 차이](SSH config Host 별칭과 hosts 파일의 차이.md) — git 원격의 짧은 호스트명 정체, SSH만 해석되어 ping은 안 됨, ssh -G 확인, IP로 접속하면 별칭 블록의 ssh-rsa 허용이 빠져 no matching host key type

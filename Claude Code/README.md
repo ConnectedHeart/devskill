@@ -14,6 +14,7 @@
 - [Agent Skills SKILL.md 위치(Claude Code와 Codex)](Agent Skills SKILL.md 위치(Claude Code와 Codex).md) — SKILL.md 표준, .claude/skills와 .agents/skills 차이, AGENTS.md에 핵심 규칙 두기, 규칙·절차 분리 기준, CLAUDE.md import, 폴더 링크, Codex에 빠지는 것(경로별 노트·훅·읽기 차단)과 전역 지침·신뢰 경로·info/exclude, codex.cmd
 - [커밋 메시지 Co-Authored-By 줄 끄기(attribution 설정)](커밋 메시지 Co-Authored-By 줄 끄기(attribution 설정).md) — settings.json attribution 항목, 적용 범위, push 전 커밋 메시지에서 줄 빼기와 diff 확인
 - [Claude Code 세션에서 Codex CLI로 교차 리뷰하기](Claude Code 세션에서 Codex CLI로 교차 리뷰하기.md) — 바깥 스크립트 방식의 문제(훅·비밀 diff·read-only 한계), 세션 안 스킬 절차와 판정표, 고른 diff만 보내기, "PASS까지" 반복이 끝나지 않는 이유와 일반 흐름 밖 지적을 거르는 반영 기준, 결과 없이 사라진 리뷰 창 판정, 과정 보이게 하기, Windows 실행 정책·샌드박스 전역 설치 함정
+- [개발한 세션과 QC 세션 나누기(결함 찾기 지시문)](개발한 세션과 QC 세션 나누기(결함 찾기 지시문).md) — 개발한 세션이 결함을 놓치는 이유, 요구사항으로 시험표 새로 만들기·고치지 않기·미확인 표시 규칙, 복사해 쓰는 지시문과 스킬 머리말, 사람이 찾은 결함과 비교해 효과 재기
 - [한 계정으로 여러 PC에서 Claude Code 쓰기](한 계정으로 여러 PC에서 Claude Code 쓰기.md) — PC별 인증, 공유 사용량 한도, PC마다 따로인 기록·설정, 약관
 - [Claude 데스크톱 앱 메모리 사용량과 세션 보관](Claude 데스크톱 앱 메모리 사용량과 세션 보관.md) — 세션 프로세스·렌더러·터미널 탭별 크기, 보관이 하는 일(탭 속 서버도 종료), 오래된 세션은 메모리 무관, 쉬는 세션 프로세스와 Remote Control, 안 쓴 세션 자동 보관, 코드 모드 세션의 보관 도구 거부·부모 세션 보관 주의, 줄이는 순서
 - [git worktree로 Claude Code 세션 나눠 쓰기](git worktree로 Claude Code 세션 나눠 쓰기.md) — 트리 세션이 받는 지침·메모리·훅, 무시 파일 복사, 폴더별 신뢰, 병렬 수 정하기, 지우기 전 확인과 ref 보관, 트리끼리 공유되는 것과 겹치는 수정 원칙, merge-tree로 미리 충돌 보기, 자리 모자랄 때 트리만 지우고 브랜치 남기기, DB는 공용인데 업로드 폴더가 트리마다 따로일 때 폴더 연결
